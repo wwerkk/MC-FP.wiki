@@ -1,1 +1,1 @@
-![](https://github.com/wwerkk/MC-FP/blob/master/docs/Workflow.png)
+![](diagrams/Workflow.png)
