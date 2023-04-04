@@ -5,7 +5,7 @@
 
 [Architecture](Architecture)
 ___
-[Blog](Blog)
+### [Blog](Blog)
 #### 2023
 - [12.02.2023](/blog/12.02.2023.md)
 #### 2022
