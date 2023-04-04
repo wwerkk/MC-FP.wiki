@@ -1,0 +1,1 @@
+Welcome to the documentation of my Music Computing Final Project.
