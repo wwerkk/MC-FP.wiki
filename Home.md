@@ -1,1 +1,2 @@
 Welcome to the documentation of my Music Computing Final Project.
+There should be some documentation here soon, but for now, you can check out its [[Ideation]] and [this sick tune by The Automatics](https://soundcloud.com/the-automatics-group/remixes-snap-see-description).
