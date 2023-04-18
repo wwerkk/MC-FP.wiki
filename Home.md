@@ -1,2 +1,3 @@
-Welcome to the documentation of my Music Computing Final Project.
-There should be some documentation here soon, but for now, you can check out its [[Ideation]] and [this sick tune by The Automatics](https://soundcloud.com/the-automatics-group/remixes-snap-see-description).
+Welcome to the documentation of my Music Computing Final Project that I'm working on as a part of my final year at Goldsmiths.
+
+The trajectory of this project spans from [this sick tune by The Automatics](https://soundcloud.com/the-automatics-group/remixes-snap-see-description), through my previous university projects focused on Music Information Retrieval and Machine Learning (such as [this one](https://github.com/wwerkk/audio-segment)), and ended up focusing on Language Modelling in the context of concatenative (aka granular) synthesis.
