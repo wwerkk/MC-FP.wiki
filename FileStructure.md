@@ -1,2 +1,2 @@
-*This is an initial draft of file structure which is not in line with reality at the moment, as it ought to be updated, and changed alongside project development.*
+*This is an initial draft of file structure which is **absolutely not in line with reality at the moment**, as it ought to be updated, and changed alongside project development.*
 ![FileStructure](diagrams/FileStructure.png)
