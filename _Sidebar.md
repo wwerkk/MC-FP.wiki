@@ -3,8 +3,6 @@
 
 [Workflow](Workflow)
 
-[Architecture](Architecture)
-
 [File Structure](FileStructure)
 ___
 ### Blog
