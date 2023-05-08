@@ -5,4 +5,4 @@ The trajectory of this project spans from [this sick tune by The Automatics](htt
 The goal is to create a smart, easily accessible tool which can work with audio data of any size (but with focus on small datasets) and be embedded into various sound software environments.
 At the moment the prototyping is done in Max MSP, but its job could be easily done by something else. 
 
-If you're curious about the pipeline, look into [[Architecture]].
+If you're curious about the pipeline, look into the [[Workflow]].
