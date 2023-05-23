@@ -1,0 +1,55 @@
+## Background research (approx 1500 words)
+- RAVE
+  - 2021
+  - Real-time Audio Variational Autoencoder
+  - models are quite accessible to train given a bit of expertise and resources
+  - easy to experiment with real-time generation/timbre transfer in Max MSP
+  - older computers still struggle with online generation
+  - short receptive field of the autoregressive model
+  - does not allow to model dependencies over distant time windows in the generated audio
+- Musika
+  - 2022
+  - autoencoder + GAN architecture
+  - encodes audio, generates latent sequences using a GAN, decodes
+  - arbitrary length
+  - generation process can be guided by human input
+  - general model which can be fine-tuned
+  - training a model from scratch is also not too expensive
+  - no provided methods for real-time use
+- Neural Granular Sound Synthesis
+  - 2021
+  - again VAE
+  - again, generates raw audio
+  - not concerned with realtime generation
+- CATART
+  - 2007
+  - realtime
+  - segmentation and feature extraction
+  - interactive exploration of a sound corpus
+  - construction of coherent representational space for sound corpora
+- What Next?
+  - 2008
+  - realtime
+  - predicts the best sound unit to follow an arbitrary sequence of units depending on context
+  - drum loops, voice, environmental sounds 
+  - does not need a preliminary analysis or training phase
+  - focused on quality of concatenation, not really sequence modelling
+  - uses a weighted search/select function, euclidean distance
+- FluCoMa
+  - 2021
+  - software toolbox for data mining of sound banks
+  - cross-software - Max, PureData, SuperCollider, command line
+  - a few pre-made examples/tutorials, but requires some expertise
+- Casey
+  - ML-based data mining
+- wavenet
+  - 2016
+  - probabilistic and autoregressive
+  - speech synthesis
+  - HEAVY
+- ai jukebox
+  - 2020
+  - heavy
+  - restrictive
+
+<!-- Place your project in context by making reference to existing materials. Depending on your project, these could be software, products, research papers, artworks, artists, specific techniques, or blogs. Make sure to explain the significance of each to your chosen project. Make sure you reference these using Harvard style referencing. -->

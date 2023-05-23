@@ -1,0 +1,46 @@
+# Debugging and problem solving (approx 1000 words)
+## Problems
+- fixed size segmentation issues
+  - https://github.com/wwerkk/MC-FP/issues/2
+  - onset slicing/processing was working fine in the source project
+  - solved when switched to using librosa.stream
+- performant data loading/processing
+  - https://github.com/wwerkk/MC-FP/issues/1
+  - librosa.load
+    - runs out of memory often
+    - large files
+    - small segments
+  - audio2numpy
+    - not the best hack
+    - same issues as librosa, except loads stuff a bit faster
+  - eventually solved by using librosa.stream and then a wrapper around it (streamer.py)
+- lots of dealing with paths - turned out to be very difficult during user tests
+  - https://github.com/wwerkk/MC-FP/issues/3
+  - solved by reducing the number of paths to be provided and making them relative
+    - path to audio data
+    - path to save model weights/dictionaries necessary for synthesis
+    - path to model/related dicts (when loading)
+- difficulties in synthesis in pyhthon
+  - offline only
+  - implemented from scratch overlap and add was inefficient and often buggy
+  - ipythondisplay would often crash when dealing with longer files
+  - solved by making token generation into a separate python script
+  - eventually got replaced by example synthesis patch implemented in Max
+- workflow too complex
+  - https://github.com/wwerkk/MC-FP/issues/4
+  - everything was in one notebook which was difficult to use
+  - solved by implementing training and generation in a self-contained script
+  - synthesis is in a separate Max patch
+  - debugging still takes place in notebooks which copy the training code
+  - training can be easily reconfigured/ran on colab by using python notebooks (loading the training script)
+- labelled frame storage
+  - https://github.com/wwerkk/MC-FP/issues/6
+  - initially a dict storing all frames per-sample
+  - large size (1:1 size of an uncompressed audio file)
+  - heavy to process, would cause OOM errors when saving/loading with longer files
+  - solved by 
+- all solutions
+- rejected approaches
+- tutorials or given help
+
+Use this section to highlight technical challenges that you faced in your build. Describe the problem carefully and give a blow by blow account of the stages you went through to solve them. Describe the dead ends and rejected approaches as well as the final approach. You might reference tutorials that you followed or Stack Overflow posts which you tried. If a classmate or tutor helped you, you can reference them here too.
