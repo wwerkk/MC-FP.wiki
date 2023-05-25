@@ -4,7 +4,11 @@
 \usepackage{libertine}
 \usepackage{lipsum}
 \usepackage{graphicx}
-% \graphicspath{ {../../diagrams} }
+\graphicspath{ {../../diagrams/} }
+\usepackage{bbm}
+\usepackage{biblatex} %Imports biblatex package
+\bibliography{../../report-library/}
+
 \begin{document}
 
 
@@ -12,38 +16,67 @@
 \section{Implementation (1500)}
 The employed workflow consists of several steps, making use of multiple ML-based MIR techniques, sequence modeling and concatenative synthesis.
 
+
+In the overview, data is initially segmented into parts, after which feature extraction is conducted on each segment.
+These features followingly serve as the basis for assigning a class to each audio segment based on the averaged feature values.
+Afterwards, each segment in the original data sequence is replaced with an according label, creating a new, far simplified representation of the timeseries of audio samples. Such a sequence is then split into sub-sequences to construct a dataset, on which a model is trained.
+After fitting the model, it can be used to generate new labels based on provided input.
+As the last step, given the labels, corresponding audio frames can be retrieved and concatenated to synthesize the audio output. Each part of this process will be explained in more detail in this section of the report.
+
 \begin{figure}[h]
 \centering
-\includegraphics[width=\textwidth]{Workflow}
-\caption{Workflow diagram}
+\includegraphics[width=0.5\textwidth]{Pipeline.png}
+\caption{Preprocessing and  diagram}
 \end{figure}
 
-In the overview, data is segmented into parts, after which feature extraction is conducted on each segment.
-These features serve as the basis for assigning a class to each segment based on the averaged feature values.
-Next, these are used as a representation of the original data sequence,
-out of which the training dataset is followingly constructed after training the sequence model,
-it can be used to generate new label sequences based on a given input.
-As the last step, corresponding audio frames for the labels can be retrieved and concatenated to synthesize the audio output. Each part of this process will be explained in more detail in this section of the report.
-
 \subsection{Segmentation}
-- theory
-- implementation
+\paragraph{Theory}
+\subparagraph{}
+For performance reasons, analysis of audio signal is commonly executed on subsequences derived from the sample timeseries referred to as \textit{frames}. These typically are of uniform length which tends to be between 10-100ms. Using frames shorter than 10ms comes with a risk of loss of information, as analysis methods such as \textit{Fast Fourier Transform} (FFT) are highly dependent on the number of samples provided. The resolution of an FFT can be calculated using the formula $resolution (Hz) = SR (Hz) / N$ where $N$ is the FFT size, and $N<=M$, $M$ being the number of samples analyzed. At the same time, large frame size significantly increases the complexity of any further processing, thus normally any extracted features are averaged over its length which increases computational efficiency with some information loss being the trade-off.
+\subparagraph{}
+Another manner in which segmentation can be executed is \textit{onset detection}, which takes into account the changes of signal energy in an attempt to find the beginning of \textit{transients} in the sound.  
 
-- segmentation
-- feature extraction
-- averaging
-- clustering
-- encoding
-- sub-sequences
-- model
-- 
-Design
-% ![Alt text](../../diagrams/Pipeline.png)
-Values of these features are then averaged over the length of the segment, effectively reducing them to an *N*-dimensional vector where *N* is the number of features extracted. Interpreting said vectors spatially, each segment can be then assigned a label using a clustering algorithm, which effectively provides a new representation of the data in the form of an integer label sequence.
 
+
+
+\paragraph{Implementation}
+Something something librosa
+
+\paragraph{Experiments}
+
+\subsection{Analysis}
+\paragraph{Theory}
+\paragraph{Implementation}
+mention averaging
+
+
+Values of these features are then averaged over the length of the segment, effectively reducing them to an ${N}$-dimensional vector where ${N}$is the number of features extracted.
+
+\subsection{Classification}
+\paragraph{Theory}
+\paragraph{Implementation}
+Interpreting said vectors spatially, each segment can be then assigned a label using a clustering algorithm, which effectively provides a new representation of the data in the form of an integer label sequence.
+
+\subsection{Dataset construction}
+\paragraph{Theory}
+\paragraph{Implementation}
 subsequences of length ``maxlen`` are derived from the label sequence using a sliding window. Each subsequence serves as an array of features, while the label immediately following it is the target.
-Software
- Hardware
+
+\subsection{Model}
+\paragraph{Theory}
+\paragraph{Implementation}
+
+\subsection{Generation}
+\paragraph{Theory}
+\paragraph{Implementation}
+
+\subsection{Synthesis}
+\paragraph{Theory}
+\paragraph{Implementation}
+
  Experimental 
+
+
+
 
 \end{document}
