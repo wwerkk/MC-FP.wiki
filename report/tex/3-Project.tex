@@ -6,15 +6,25 @@
 \usepackage{graphicx}
 \graphicspath{ {../../diagrams/} }
 \usepackage{bbm}
-\usepackage{biblatex} %Imports biblatex package
+\usepackage[
+    style=numeric,
+    autocite=footnote,
+    sorting=none
+    ]{biblatex} %Imports biblatex package
 \bibliography{../bib/REPORT_BIB}
+\usepackage{letltxmacro}
+% https://tex.stackexchange.com/q/88001/5764
+\LetLtxMacro\oldttfamily\ttfamily
+\DeclareRobustCommand{\ttfamily}{\oldttfamily\csname ttsize\endcsname}
+\newcommand{\setttsize}[1]{\def\ttsize{#1}}%
+\setttsize{\small}%
 
 \begin{document}
 
 
 
 \section{Implementation (1500)}
-In the overview, the workflow this project implements consists of several steps, making use of multiple ML-based MIR techniques, sequence modeling and concatenative synthesis. It is mostly implemented in Python while the synthesizer employed at the final stage is Max MSP patch, though it can potentially be replaced by an equivalent in any other audio programming environment.
+In the overview, the workflow this project implements consists of several steps, making use of multiple ML-based MIR techniques, sequence modeling and concatenative synthesis. It is mostly implemented in Python using libraries such as \texttt{librosa}, \texttt{numpy} and \texttt{scikit-learn} while the synthesizer employed at the final stage has been created using Max MSP, though it can potentially be replaced by an equivalent in any other audio programming environment.
 Firstly, data is initially segmented into parts, after which feature extraction is applied to each segment.
 The averaged values of each of these features serve as the basis for classification using clustering.
 Secondly, each segment of the audio data is replaced accordingly with a class label, creating a simplified representation of the time series. Such a sequence can then be split into sub-sequences to construct the training dataset.
@@ -30,30 +40,32 @@ Finally, given the generated labels, corresponding audio frames can be retrieved
 \subsection{Segmentation}
 \paragraph{Theory}
 \subparagraph{}
-For performance reasons, analysis of audio signal is commonly executed frame per frame. These are typically overlapping and of uniform length, with hop size proportionately smaller than the frame size. The latter tends to be between 10-100ms, as such range proves to be the middle ground in the trade-off between the loss of resolution that comes with analyzing shorter sequences and the loss of information that comes with averaging longer ones. Smaller hop size increases the resolution, at the cost of increasing the complexity of computation.
+For performance reasons, analysis of audio signal is commonly applied to uniform length, overlapping frames, with hop proportionately smaller than the frame size. The former tends to be between 10-100ms, which is the estimated optimum between resolution and preserving information when averaging. Smaller hop size increases the resolution, at the cost of increasing the complexity of computation.
 \subparagraph{}
-Another manner in which segmentation can be executed is \textit{onset detection}, which attempts to track the beginning of rapid increases in energy - \textit{transients}. Among many existing approaches, some are simple such as thresholding the signal, while the more involved commonly use features such as spectral flux\autocite[MIREX 2012]{MIREX2012Audio}.
+Another manner in which segmentation can be executed is \textit{onset detection}, which attempts to track the beginning of rapid increases in energy - \textit{transients}. Among many existing approaches, some are simple such as thresholding the signal, while the more involved commonly use features such as spectral flux\cite[MIREX 2012]{MIREX2012Audio}, which is calculated as the Euclidean distance between the magnitudes across all bins in two different spectra\cite{Dixon2006ONSETDR}.
 
 
 
 \paragraph{Implementation}
-What it actually does??????
-Before any audio is processed, it also has to be loaded by the environment and the optimal way to do so is also
+Loading and segmentation of provided audio file are handled as a single process in the \texttt{Streamer} class, which itself is a wrapper of the \textit{librosa} block processing function \texttt{stream}\cite{LibrosaStreamLibrosa}. Hyperparameters such as frame and hop size can be specified in samples, or more rudimentarily, in seconds, or metered measures at a tempo estimated by \textit{librosa} \texttt{beat\_track}\cite{LibrosaBeatBeat}, itself based on a beat tracking routine by Daniel P.W. Ellis\cite[Ellis]{ellisBeatTrackingDynamic2007}. Notably, further audio analysis is applied entirely to single frames returned by the \texttt{Stream} object, apart from the optional beat detection.    
 
 \paragraph{Experiments}
 
 \subsection{Analysis}
 \paragraph{Theory}
+Features that are extracted from each frame can be divided into two main groups.
+The first is specific spectral descriptors such as the spectral centroid, bandwidth, flatness and roll-off. Intuitively they respectively correspond to the "balance point" of the spectrum given the magnitudes of its bins, the deviation from it, the tonality measure and the frequency below which a specified portion of the total spectral energy lies\cite{tjoaSpectralFeatures}.
+The second is \textit{Mel Frequency Cepstral Coefficients} (MFCCs), which concisely describe the shape of the spectral envelope of the frame. Its calculation amounts to mapping the spectrum magnitudes to the Mel scale in an attempt to approximate human perception, finally using the \textit{Discrete Cosine Transform}(DST) to derive a spectrum-of-the-spectrum, commonly referred to as a \textit{cepstrum}\cite{tjoaMfcc}. Normally, between 10-20 coefficients provide sufficient information. Importantly, if the features are extracted from a single frame using their default parameters, the results take the shape of a $N \times T$ matrix where $N$ is the number of features extracted and $T$ is the number of sub-frames the feature function internally split the analyzed signal into. 
+
 \paragraph{Implementation}
-mention averaging
-
-
-Values of these features are then averaged over the length of the segment, effectively reducing them to an ${N}$-dimensional vector where ${N}$is the number of features extracted.
+For each audio frame returned by the \texttt{Streamer} object, all of the features are calculated using their respective \textit{librosa} implementations. MFCC extraction, as well as \texttt{n\_fft} and \texttt{hop\_length} parameters passed onto the feature extraction functions are optional hyperparameters.
 
 \subsection{Classification}
 \paragraph{Theory}
+One of the ways to approach unsupervised classification is to do so by using a clustering algorithm such as KMeans, which assigns classes to data points based on their spatial interpretation.\cite{tjoaKmeans}. To reduce the complexity of such computation that comes with high dimensionality, the median of each extracted feature is calculated, effectively reducing it to an ${N}$-dimensional vector where ${N}$ is the number of features extracted. Dependent on whether the MFCCs were included $N=4$ or $N=17$.
+Subsequently, each frame can be assigned a corresponding label, which effectively provides a new representation of the data in the form of an integer label sequence.
 \paragraph{Implementation}
-Interpreting said vectors spatially, each segment can be then assigned a label using a clustering algorithm, which effectively provides a new representation of the data in the form of an integer label sequence.
+After calculating the median across each feature, the values are then normalized to the range $(-1, 1)$ using the \texttt{MinMaxScaler} from \textit{sklearn} library.
 
 \subsection{Dataset construction}
 \paragraph{Theory}

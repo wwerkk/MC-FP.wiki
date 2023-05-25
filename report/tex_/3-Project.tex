@@ -1,0 +1,95 @@
+\documentclass[12pt]{article}
+\usepackage[a4paper]{geometry}
+\usepackage{indentfirst}
+\usepackage{libertine}
+\usepackage{lipsum}
+\usepackage{graphicx}
+\graphicspath{ {../../diagrams/} }
+\usepackage{bbm}
+\usepackage{biblatex} %Imports biblatex package
+\bibliography{../bib/REPORT_BIB}
+
+\begin{document}
+
+
+
+\section{Implementation (1500)}
+In the overview, the workflow this project implements consists of several steps, making use of multiple ML-based MIR techniques, sequence modeling and concatenative synthesis. It is mostly implemented in Python while the synthesizer employed at the final stage is Max MSP patch, though it can potentially be replaced by an equivalent in any other audio programming environment.
+Firstly, data is initially segmented into parts, after which feature extraction is applied to each segment.
+The averaged values of each of these features serve as the basis for classification using clustering.
+Secondly, each segment of the audio data is replaced accordingly with a class label, creating a simplified representation of the time series. Such a sequence can then be split into sub-sequences to construct the training dataset.
+Thirdly, the model is fitted to the data, after which it can be used to generate new labels based on provided input.
+Finally, given the generated labels, corresponding audio frames can be retrieved and concatenated to synthesize the audio output. Each part of this process will be explained in more detail in this section of the report.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.5\textwidth]{Pipeline.png}
+\caption{Preprocessing and  diagram}
+\end{figure}
+
+\subsection{Segmentation}
+\paragraph{Theory}
+\subparagraph{}
+For performance reasons, analysis of audio signal is commonly executed frame per frame. These are typically overlapping and of uniform length, with hop size proportionately smaller than the frame size. The latter tends to be between 10-100ms, as such range proves to be the middle ground in the trade-off between the loss of resolution that comes with analyzing shorter sequences and the loss of information that comes with averaging longer ones. Smaller hop size increases the resolution, at the cost of increasing the complexity of computation.
+\subparagraph{}
+Another manner in which segmentation can be executed is \textit{onset detection}, which attempts to track the beginning of rapid increases in energy - \textit{transients}. Among many existing approaches, some are simple such as thresholding the signal, while the more involved commonly use features such as spectral flux\autocite[MIREX 2012]{MIREX2012Audio}.
+
+
+
+\paragraph{Implementation}
+Loading and segmentation of audio data are handled as a single process in the \texttt{Streamer} class, which itself is a wrapper of the block processing function \texttt{librosa.stream}\autocite{LibrosaStreamLibrosa}. Hyperparameters such as frame and hop size can be specified in samples, seconds, or metered measures at a tempo estimated by \texttt{librosa.beat.beat\_track}\autocite{LibrosaBeatBeat}, itself based on a beat tracking routine by Daniel P.W. Ellis\autocite[Ellis]{ellisBeatTrackingDynamic2007}. 
+
+\paragraph{Experiments}
+
+\subsection{Analysis}
+\paragraph{Theory}
+There are two main groups of features extracted from each grain. They will be concisely explained based on the information available on \texttt{musicinformationretrieval.com}, a website aggregating materials on MIR.
+The first are specific spectral descriptors such as the spectral centroid, bandwidth, flatness and roll-off:
+\subparagraph(Spectral Centroid)
+The spectral centroid is calculated by the formula:
+\[f_c=\frac{\sum_{k}S(k)f(k)}{\sum_{k}S(k)}\]
+where $S(k)$ is the spectral magnitude at frequency bin $k$, while $f(k)$ is the frequency at bin $k$.
+This can be understood intuitively as the "balance point" of the spectrum given the magnitudes.
+\subparagraph(Spectral Bandwidth)
+\[(\sum_{k}S(k)f(k-f_c)^p)^\frac{1}{p}\]
+Intuitively represents energy deviation with the centroid as the reference.
+\subparagraph(Spectral Flatness)
+Quoting the \textit{librosa} documentation:
+\quote{Spectral flatness (or tonality coefficient) is a measure to quantify how much noise-like a sound is, as opposed to being tone-like.}
+\subparagraph{Spectral Roll-off}
+"Spectral roll-off is the frequency below which a specified percentage of the total spectral energy, e.g. 85\%, lies."
+\subparagraph(MFCCs)
+The second is \textit{Mel Frequency Cepstral Coefficients} (MFCCs), the calculation of which involves mapping results of an FFT to the Mel scale and performing \textit{Discrete Cosine Transform}(DST) which results in yet another spectrum that represents the changes in the former, ie. the shape of the spectral envelope. 
+
+
+\paragraph{Implementation}
+For each audio frame, all descriptors are calculated using \textit{librosa}, with the inclusion of MFCCs being a hyperparameter.
+Values of these features are then averaged over the length of the segment, effectively reducing them to an ${N}$-dimensional vector where ${N}$is the number of features extracted.
+
+\subsection{Classification}
+\paragraph{Theory}
+\paragraph{Implementation}
+Interpreting said vectors spatially, each segment can be then assigned a label using a clustering algorithm, which effectively provides a new representation of the data in the form of an integer label sequence.
+
+\subsection{Dataset construction}
+\paragraph{Theory}
+\paragraph{Implementation}
+subsequences of length ``maxlen`` are derived from the label sequence using a sliding window. Each subsequence serves as an array of features, while the label immediately following it is the target.
+
+\subsection{Model}
+\paragraph{Theory}
+\paragraph{Implementation}
+
+\subsection{Generation}
+\paragraph{Theory}
+\paragraph{Implementation}
+
+\subsection{Synthesis}
+\paragraph{Theory}
+\paragraph{Implementation}
+
+ Experimental 
+
+\printbibliography
+
+\end{document}

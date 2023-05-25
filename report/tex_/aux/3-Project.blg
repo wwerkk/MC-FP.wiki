@@ -1,0 +1,15 @@
+[0] Config.pm:307> INFO - This is Biber 2.19
+[0] Config.pm:310> INFO - Logfile is 'aux/3-Project.blg'
+[65] biber-darwin:340> INFO - === Thu May 25, 2023, 17:31:50
+[80] Biber.pm:419> INFO - Reading 'aux/3-Project.bcf'
+[156] Biber.pm:979> INFO - Found 4 citekeys in bib section 0
+[169] Biber.pm:4419> INFO - Processing section 0
+[178] Biber.pm:4610> INFO - Looking for bibtex file '../bib/REPORT_BIB.bib' for section 0
+[182] bibtex.pm:1713> INFO - LaTeX decoding ...
+[214] bibtex.pm:1519> INFO - Found BibTeX data source '../bib/REPORT_BIB.bib'
+[251] UCollate.pm:68> INFO - Overriding locale 'en-US' defaults 'variable = shifted' with 'variable = non-ignorable'
+[251] UCollate.pm:68> INFO - Overriding locale 'en-US' defaults 'normalization = NFD' with 'normalization = prenormalized'
+[251] Biber.pm:4239> INFO - Sorting list 'nty/global//global/global' of type 'entry' with template 'nty' and locale 'en-US'
+[251] Biber.pm:4245> INFO - No sort tailoring available for locale 'en-US'
+[260] bbl.pm:660> INFO - Writing 'aux/3-Project.bbl' with encoding 'UTF-8'
+[261] bbl.pm:763> INFO - Output to aux/3-Project.bbl
