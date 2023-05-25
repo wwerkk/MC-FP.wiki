@@ -7,21 +7,19 @@
 \graphicspath{ {../../diagrams/} }
 \usepackage{bbm}
 \usepackage{biblatex} %Imports biblatex package
-\bibliography{../../report-library/}
+\bibliography{../bib/REPORT_BIB}
 
 \begin{document}
 
 
 
 \section{Implementation (1500)}
-The employed workflow consists of several steps, making use of multiple ML-based MIR techniques, sequence modeling and concatenative synthesis.
-
-
-In the overview, data is initially segmented into parts, after which feature extraction is conducted on each segment.
-These features followingly serve as the basis for assigning a class to each audio segment based on the averaged feature values.
-Afterwards, each segment in the original data sequence is replaced with an according label, creating a new, far simplified representation of the timeseries of audio samples. Such a sequence is then split into sub-sequences to construct a dataset, on which a model is trained.
-After fitting the model, it can be used to generate new labels based on provided input.
-As the last step, given the labels, corresponding audio frames can be retrieved and concatenated to synthesize the audio output. Each part of this process will be explained in more detail in this section of the report.
+In the overview, the workflow this project implements consists of several steps, making use of multiple ML-based MIR techniques, sequence modeling and concatenative synthesis. It is mostly implemented in Python while the synthesizer employed at the final stage is Max MSP patch, though it can potentially be replaced by an equivalent in any other audio programming environment.
+Firstly, data is initially segmented into parts, after which feature extraction is applied to each segment.
+The averaged values of each of these features serve as the basis for classification using clustering.
+Secondly, each segment of the audio data is replaced accordingly with a class label, creating a simplified representation of the time series. Such a sequence can then be split into sub-sequences to construct the training dataset.
+Thirdly, the model is fitted to the data, after which it can be used to generate new labels based on provided input.
+Finally, given the generated labels, corresponding audio frames can be retrieved and concatenated to synthesize the audio output. Each part of this process will be explained in more detail in this section of the report.
 
 \begin{figure}[h]
 \centering
@@ -32,15 +30,15 @@ As the last step, given the labels, corresponding audio frames can be retrieved 
 \subsection{Segmentation}
 \paragraph{Theory}
 \subparagraph{}
-For performance reasons, analysis of audio signal is commonly executed on subsequences derived from the sample timeseries referred to as \textit{frames}. These typically are of uniform length which tends to be between 10-100ms. Using frames shorter than 10ms comes with a risk of loss of information, as analysis methods such as \textit{Fast Fourier Transform} (FFT) are highly dependent on the number of samples provided. The resolution of an FFT can be calculated using the formula $resolution (Hz) = SR (Hz) / N$ where $N$ is the FFT size, and $N<=M$, $M$ being the number of samples analyzed. At the same time, large frame size significantly increases the complexity of any further processing, thus normally any extracted features are averaged over its length which increases computational efficiency with some information loss being the trade-off.
+For performance reasons, analysis of audio signal is commonly executed frame per frame. These are typically overlapping and of uniform length, with hop size proportionately smaller than the frame size. The latter tends to be between 10-100ms, as such range proves to be the middle ground in the trade-off between the loss of resolution that comes with analyzing shorter sequences and the loss of information that comes with averaging longer ones. Smaller hop size increases the resolution, at the cost of increasing the complexity of computation.
 \subparagraph{}
-Another manner in which segmentation can be executed is \textit{onset detection}, which takes into account the changes of signal energy in an attempt to find the beginning of \textit{transients} in the sound.  
-
+Another manner in which segmentation can be executed is \textit{onset detection}, which attempts to track the beginning of rapid increases in energy - \textit{transients}. Among many existing approaches, some are simple such as thresholding the signal, while the more involved commonly use features such as spectral flux\autocite[MIREX 2012]{MIREX2012Audio}.
 
 
 
 \paragraph{Implementation}
-Something something librosa
+What it actually does??????
+Before any audio is processed, it also has to be loaded by the environment and the optimal way to do so is also
 
 \paragraph{Experiments}
 
@@ -76,7 +74,6 @@ subsequences of length ``maxlen`` are derived from the label sequence using a sl
 
  Experimental 
 
-
-
+\printbibliography
 
 \end{document}
