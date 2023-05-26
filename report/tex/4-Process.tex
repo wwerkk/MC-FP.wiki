@@ -1,0 +1,109 @@
+\documentclass[12pt]{article}
+\usepackage[a4paper]{geometry}
+\usepackage{indentfirst}
+\usepackage{libertine}
+\usepackage{lipsum}
+\usepackage{graphicx}
+\graphicspath{ {../../diagrams/} }
+\usepackage{bbm}
+\usepackage[
+    style=numeric,
+    autocite=footnote,
+    sorting=none
+    ]{biblatex} %Imports biblatex package
+\bibliography{../bib/REPORT_BIB}
+\usepackage{letltxmacro}
+% https://tex.stackexchange.com/q/88001/5764
+\LetLtxMacro\oldttfamily\ttfamily
+\DeclareRobustCommand{\ttfamily}{\oldttfamily\csname ttsize\endcsname}
+\newcommand{\setttsize}[1]{\def\ttsize{#1}}%
+\setttsize{\small}%
+\begin{document}
+\section{Development process (1500)}
+Developed as a result of an iterative process of expanding on already existing own works into new problems and ideations.
+
+The initial inspiration was The Automatics group
+It used segmentation, MIR and sorting algorithms, which I was into at the time.
+
+SNS2 project
+Based on the above, using Python.
+
+AI project
+Based on the above, using sklearn clustering and based off the Biewald tutorial.
+
+RAVE inspiration and use
+Generation felt like it could be done with a less power cost.
+
+MC project
+Contextualizing within "proper" granular synthesis or u houh u h o ho uh ou ou ho hou hou oh ouh ohu ou ouh ou ouh ohu ohu ou ohu CATART.
+
+Had to work in real-time because that's way more fun.
+
+Further research into sequence modelling and ML audio, not many accessible resources on the topic. Most simple examples are not relevant to the area, ones relevant to the area tend to be complex, ie. heavy academic papers. 
+
+Simpler implementations, ie. Musika, AudioStellar.
+
+Belated revision of domain-specific knowledge - IRCAM CML course.
+
+
+\subsection{Design}
+
+Already existing but highly existing parts were the analysis classification modeling.
+
+Had to be refactored to work together with not just one set of parameters, as it initially was.
+
+Follows the catart/flucoma type of workflow with additional steps between segmentation and resynthesis and flucoma-like modularity but additionally is agnostic to whatever is at the end of the pipeline - can be any software.
+
+\subsection{Testing}
+training test with Shang
+
+synthesis test with Shang
+
+dupnac test
+
+multiple subjects during MC Grad Show
+
+MC Grad Show performance
+
+\subsection{Logical thinking}
+SNS project:
+
+feature representation
+
+operations on representational space
+
+RAVE
+
+too difficult to approach
+
+AI course / project
+
+integer sequence should be simple enough if words are possible
+
+how to approach tokenization of audio
+
+something of a simple grammar-based approach?
+
+synth can be done cutting corners and is fairly ez
+
+
+\subsection{Discussions with experts}
+Roc Jimenez - timestretching and Theo Burt
+
+Jeremie W. - encouragement for experimentation, BPE
+
+Dave - optimization is the devil
+
+Ben - gen~ and phase vocoders/timestrecthing
+
+Lance Putnam - control over randomness, urge for repetition
+ 
+Iris Garrelfs - end result and conflict of work ethics between science and art
+
+Jeremi C. - data processing pipeline consultations
+
+RAVE discord ppl - perspective of data augmentation use case
+\subparagraph{}
+
+% \printbibliography
+\end{document}

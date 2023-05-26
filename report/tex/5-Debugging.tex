@@ -1,0 +1,81 @@
+\documentclass[12pt]{article}
+\usepackage[a4paper]{geometry}
+\usepackage{indentfirst}
+\usepackage{libertine}
+\usepackage{lipsum}
+\usepackage{graphicx}
+\graphicspath{ {../../diagrams/} }
+\usepackage{bbm}
+\usepackage[
+    style=numeric,
+    autocite=footnote,
+    sorting=none
+    ]{biblatex} %Imports biblatex package
+\bibliography{../bib/REPORT_BIB}
+\usepackage{letltxmacro}
+% https://tex.stackexchange.com/q/88001/5764
+\LetLtxMacro\oldttfamily\ttfamily
+\DeclareRobustCommand{\ttfamily}{\oldttfamily\csname ttsize\endcsname}
+\newcommand{\setttsize}[1]{\def\ttsize{#1}}%
+\setttsize{\small}%
+\begin{document}
+\section{Debugging (1000)}
+Multiple challenges have appeared during the development of this project. Git issues\cite{werkowiczIssuesWwerkkMCFP} were the chosen method of organising and keeping track of bugs and other encountered problems related to optimization or new functionalities. The groundwork for this project was laid by previously designed pipelines, often sub-optimal or working only within a highly restricted set of parameters and required plenty of adaptation work.  
+
+\subsection{Data loading}
+\paragraph{Problem} 
+
+\paragraph{solution}
+
+\subsection{Python synthesis}
+\paragraph{problem}
+\paragraph{solution}
+
+\subsection{complexity of using a single notebook}
+\paragraph{problem}
+\paragraph{solution}
+
+\subsection{passing pre-processed data to synthesis environment}
+\paragraph{problem}
+\paragraph{solution}
+
+\subsection{passing data between script and synthesis environment}
+\paragraph{problem}
+\paragraph{solution}
+
+\subsection{generation loop}
+\paragraph{problem}
+suspicion
+benchmark
+\paragraph{solution}
+
+\subsection{quality of generation}
+\paragraph{problem}
+suspicion
+benchmark
+\paragraph{solution}
+
+\subsection{quality of classification}
+\paragraph{problem}
+suspicion
+benchmark
+\paragraph{solution}
+
+\subsection{quality of feature extraction}
+\paragraph{problem}
+suspicion
+benchmark
+\paragraph{solution}
+
+\subsection{quality of segmentation}
+\paragraph{problem}
+suspicion
+benchmark
+\paragraph{solution}
+
+\subsection{Overview}
+Most of the bugs specific to this project and its implementation have been resolved successfully, though sometimes corners have been cut due to the limited time that was afforded to the total process. Certain issues, upon being researched, turned out to be related to general ML problems. While problems that can be 
+
+
+% \printbibliography
+\end{document}

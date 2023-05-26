@@ -64,7 +64,7 @@ For each audio frame returned by the \texttt{Streamer} object, all of the featur
 One of the ways to approach unsupervised classification is to do so by using a clustering algorithm such as KMeans, which assigns data points to $K$ classes based on their spatial interpretation.\cite{tjoaKmeans}. To reduce the complexity of such computation that comes with high dimensionality, the median of each extracted feature is calculated, effectively reducing it to an ${N}$-dimensional vector where ${N}$ is the number of features extracted. Dependent on whether the MFCCs were included $N=4$ or $N=17$.
 Subsequently, each frame can be assigned a corresponding label, which effectively provides a new representation of the data in the form of an integer label sequence.
 \paragraph{Implementation}
-After calculating the median across each feature, the values are then normalized to the range $(-1, 1)$ using the \texttt{MinMaxScaler} from \textit{scikit-learn} library. Concurringly, data points are clustered with \texttt{KMeans}, also using the \textit{scikit-learn}. Critically, the value of $K$ is a hyperparameter to be set by the user. As the last step, a dictionary of labeled frames is created and exported into a file for later use. 
+After calculating the median across each feature, the values are then normalized to the range $(-1, 1)$ using the \texttt{MinMaxScaler} from \textit{scikit-learn} library. Concurringly, data points are clustered with \texttt{KMeans}, also using the \textit{scikit-learn}. Critically, the value of $K$ is a hyperparameter to be set by the user. As the last step, a dictionary of labeled frames is created and exported into a file for later use, where each label acts as a key for an interleaved array of start-end indices for each frame. 
 \begin{figure}[htb]
 \centering
 \includegraphics[width=\textwidth]{drumloop-clusters}
@@ -78,11 +78,17 @@ The dataset of sub-sequences and their target labels is extracted from the origi
 
 \subsection{Model}
 \paragraph{Theory}
-Something something something something LSTMs...
+GRU, is a simplified LSTM cell, commonly used for sequence modeling.
+How GRU works? Well...
+GRU diagram stolen from somewhere.
+How the softmax function works?
+How the loss function works?
 \paragraph{Implementation}
-For modeling the label sequence, a simple but efficient at this level of complexity model architecture is employed. It can be described as \textit{shallow}, as it consists of three layers only:
+For modeling the label sequence, a simple but efficient at this level of complexity model architecture is employed.
+Adapted from char generation tutorial by Lukas Biewald\cite{biewaldTextGeneration2019}.
+It can be described as \textit{shallow}, as it consists of three layers only:
 an input layer of shape $(N, C)$, where $N$ is the size of the previously constructed N-grams and $C$ is the number of classes; a \textit{Gated Recurrent Unit} (GRU) layer, in which the number of units is a tweakable hyperparameter; and the fully connected output layer with $C$ number of neurons with \textit{softmax} activation.
-\textit{Adam} is the optimizer of choice, while the loss function is \textit{categorical crossentropy}. The latter enables the network to predict a soft distribution of label probabilities instead of mutually exclusive categories. This in turn allows for the employment of flexible sampling from such distribution, known as \textit{temperature sampling} It is especially applicable in the generative context of this workflow. 
+\textit{Adam} is the optimizer of choice, while the loss function is \textit{categorical crossentropy}. The latter enables the network to predict a soft distribution of label probabilities instead of mutually exclusive categories.
 \begin{figure}[htb]
 \centering
 \includegraphics[width=0.5\textwidth]{model_diagram}
@@ -91,13 +97,35 @@ an input layer of shape $(N, C)$, where $N$ is the size of the previously constr
 
 \subsection{Generation}
 \paragraph{Theory}
+Given a sequence of length $N$ you can generate a distrubition of probabilities for the label following them. Parametrised sampling can be applied to such a distribution, in this case, \textit{temperature sampling}, where the temperature parameter controls the diversity of the output. It is especially applicable in the generative context of this workflow.
+How temperature sampling works exactly.
+Some nice equation.
+Some example generations.
+You can add the label to the sequence after removing its first element to generate the next one.
+Doing so recursively you can keep on generating forever. 
 \paragraph{Implementation}
+\begin{figure}[htb]
+\centering
+\includegraphics[width=0.5\textwidth]{osc}
+\caption{OSC communication between generation script and synthesizer}
+\end{figure}
+Generation takes place in a separate Python script \texttt{online.py}, which runs the generation on loop in its own thread, by default prompted with the first N-gram from the original sequence.
+After each generation, it removes the first element of the N-gram, replacing it with the generated token.
+When a sequence of specificed length is generated, it is sent as an \textit{Open Sound Control} (OSC) message to the target environment\cite{OSCIndex2021}.
+Prompt, temperature and length of sequence to generate are parameters, all controllable through OSC.
+A separate thread runs an OSC server which listens for messages and passes any changed parameters to the generation thread. To make the temperature changes effective instantenously, all tokens generated so far are cleared and generation re-starts from scratch (with default or specified prompt).
 
 \subsection{Synthesis}
 \paragraph{Theory}
+Selective granulation can be done as described by uhhh Curtis Roads in \textit{Microsound} chapter 5\cite{roadsMicrosound2004}, with grain particles can be emitted synchronously or asynchronously.
+To avoid artifacts, each grain has to be windowed.
 \paragraph{Implementation}
-
- Experimental 
+An example synthesizer has been implemented using Max MSP and its embedded gen~ DSP language.
+Label sequences received from the generation script via OSC and are pushed to the end of a FIFO queue.
+Elements are retrieved from the queue at a synchronous rate controlled by the \texttt{metro} object.
+Multiple methods to decode the label into an audio frame are provided, including fixing it to a specific index of a frame, traversing all frames of the class sequentially, brownian movement-like traversal with a parametrised probability of the frame index increasing or decreasing with each trigger and completely random.
+The granular synthesis algorithm is implemented in gen~ using its multichannel capabilities. For each start-end index pair, it creates a grain instance, and traverses through the appropriate part of the original audio file, simultaneously windowing the output.
+All grains are then mixed down into the target number of channels, by default stereo.
 
 \printbibliography
 
