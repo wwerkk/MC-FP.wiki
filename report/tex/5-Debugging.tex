@@ -6,12 +6,13 @@
 \usepackage{graphicx}
 \graphicspath{ {../../diagrams/} }
 \usepackage{bbm}
+\usepackage{dirtytalk}
 \usepackage[
     style=numeric,
     autocite=footnote,
     sorting=none
     ]{biblatex} %Imports biblatex package
-\bibliography{../bib/REPORT_BIB}
+    \bibliography{../bib/REPORT_BIB}
 \usepackage{letltxmacro}
 % https://tex.stackexchange.com/q/88001/5764
 \LetLtxMacro\oldttfamily\ttfamily
@@ -20,10 +21,13 @@
 \setttsize{\footnotesize}%
 \begin{document}
 \section{Debugging (1000)}
-Given the large scope of this project, multiple challenges have arisen during its development. Git issues\cite{werkowiczIssuesWwerkkMCFP} were the chosen method of organising and keeping track of bugs and other encountered problems related to optimization or new functionalities. Considered below are the obstacles picked on the grounds of meaningful contribution to advancing this project and my personal expertise or pointing towards more general ML problems.
+Given the large scope of this project, multiple challenges have arisen during its development. Git issues\cite{werkowiczIssuesWwerkkMCFP} were the chosen method of organising and keeping track of bugs and other encountered problems related to optimization or new functionalities. Considered below are the obstacles picked on the grounds of meaningful contribution to advancing this project and my personal expertise.
+In perspective, these endeavours seem to place themselves within one of two areas:
+1. handling of data Input/Output (IO) and computational efficiency specific to this project,
+2. audio analysis and Machine Learning problems.
 
 % The two below should go together.
-\subsection{Input/Output}
+\subsection{Data Processing}
 \subsubsection{Analysis Pipeline Input}
 \paragraph{Description}
 Processing longer audio files would take a lot of time or result in \textit{Out Of Memory} (OOM) errors causing the kernel to crash.
@@ -54,25 +58,61 @@ During consultation with Dave which followed him testing the patch, he pointed o
 Initially hesitating due to my lack of proficiency with thread management in Python, I finally decided to attempt this approach which turned out to be an interesting challenge to solve. Main obstacles were related to scope issues such as updating variable state across different threads. 
 
 \subsection{Audio Analysis and Machine Learning}
-\subsubsection{Quality of generation}
+\subsubsection{Sequence Generation}
 \paragraph{Breakdown}
+During generation benchmarks on a toy dataset\footnote{(\textit{drumloop}) - a repeated one bar 120BPM loop consisting of three samples (kick, hihat, clap) arranged as \texttt{KHCH}.} it turned out that during training, the accuracy metric does not provide any coherent information, while the validation loss starts oscillating between two values almost immediately and does not go down as the training progresses. Given the simplicity of the data, the results were straightforwardly random regardless of the sampling temperature.
+ 
 \paragraph{Solution}
+Backtracking the issues I decided to compare my adapted code with the original code in the tutorial I was initially using to build the model. There was one crucial difference which was the choice of the loss function - the tutorial model was using \textit{categorical cross-entropy}, while my model used \textit{sparse categorical cross-entropy}. After consulting Stack Overflow \cite{bitswazskyAnswerWhatDifference2021} and, followingly, the Keras documentation \cite{teamKerasDocumentationProbabilistic}, it had turned out my loss function has been incompatible with the way my training data was formatted. This was already an issue in the former AI project I was basing on, which explains the excessive effort I had to put into adapting Biewald's code to process my data. The reason for it was my initial lack of understanding of the pre-processing involved in his, but most crucially, of specific loss functions and how they affect the model architecture and effectively its behaviour. After debugging the model architecture validation loss and accuracy metrics finally started to make sense. Yet, even with accuracy reaching the value of $1.0$ in the case of the toy dataset, the results generated with low or no temperature were often not correspondent with the original data. This leads onto the next issue.
 
-\subsubsection{Quality of classification}
+\subsubsection{Data Clustering}
+While benchmarking with the toy dataset, it appeared the label representation of audio frames introduces a significant amount of error to the output.
 \paragraph{Breakdown}
+To explain this issue clearly, let us consider the sequence consisting of multiple exact repetitions of $(K,H,C,H)$, where $K$, $H$ and $C$ correspond to kick, hihat and clap samples spaced out evenly across four beats at 120BPM. After segmenting the data at that exact rate and conducting feature extraction, followed by a clustering algorithm, the first three sounds appearing in the data have been assigned the labels $(0, 1, 2)$. Intuitively, $(0, 1, 2, 1)$ would be the correct representation of that sequence, meaning that using these labels we can go back to the original audio sequence, perhaps with slight variation. This in practice proved to be impossible with the exception of retrieval of the first audio frame available for each label (as they have been added to the dictionary in order of appearance in the data). This effectively prevents any accurate modeling from taking place, which extends to any pursuits of coherent generation and synthesis.
 \paragraph{Solution}
+Diagrams for KMeans, DBSCAN, UMAP and combinations.
+As it turned out, even in the ideal case of a simple toy dataset, where the exact timing and number of sounds is known, the labels get mixed up. Alternative approaches have been attempted experimentally, such as using the DBSCAN algorithm instead of KMeans, or preceding the clustering by dimensionality reduction with UMAP. The dimensionality reduction did mildly improve the classification, but the described problem persisted and required further investigation.
 
-\subsubsection{Quality of feature extraction}
+\subsubsection{Audio Representation}
+Given the classification issues and intuitive interpretation of visualized feature space, the extracted features and their properties were unsatisfying.
 \paragraph{Breakdown}
+Something, a diagram. Deducted from the lack of improvement over different classification methods was the possibility of wrong set of features which have been chosen to represent the data.
 \paragraph{Solution}
+Initial approach to feature extraction included a combination of so-called \textit{crude features}: zero-crossing rate and  mean energy, as well as spectral features and MFCCs.
+Multiple experiments have been executed to determine the most robust combination of these to describe the two toy datasets\footnote{aforementioned \textit{drumloop2} as well as the \textit{sweep} dataset, both synthesized to simulate different traits found in real-world audio: first - looped structures of percussive elements, second - structures focused on modulations of pitch}. The results, as well as reviews of previous iteration of the pipeline (SNS2 project), proved that the spectral features are usually the most performant out of all three subsets. At the same time, MFCCs are overall rather robust for representing even more percussive data that includes non-pitched sounds if the first coefficient is not discarded, which is against common practice. It has been decided to stick to the spectral features as default, while the MFCC extraction is an optional hyperparameter, as they do contribute meaningfully to data representation in cases of analysing audio with a lot of periodic components.
+However, the experiments at this stage have again achieved only mild improvement.
+What should be considered is the general problem of meaningfully representing data in a compact manner. Towards the end of project development, I have attended virtually the \textit{Creative Machine Learning} summer classes taught by Philippe Esling at University of Tokyo. Through discussion on Discord server related to the class, I have stumbled upon the following exchange related to building a multi-label classifier for the MuscleFish dataset:
+\say{
+    
+\texttt{cakste}: \textit{[...] the dataset is very unbalanced, and plotting the mean/std of the features doesn't seem to visually be discriminative enough.}
 
-\subsubsection{Quality of segmentation}
+
+\texttt{Philippe Esling}: \textit{You are plain right, mean features have a glass ceiling of discrimination}
+
+\texttt{Philippe Esling}: \textit{Tips / tricks are all the regularisations we saw (ReLU, dropout, BatchNorm)}
+
+\texttt{Philippe Esling}: \textit{But a full CNN based on the STFT would improve over mean features and MLP !}
+}
+
+Though this knowledge was highly relevant for my project, applying it in practice would unfortunately require more time than I had on my hands and had to be left to future experimentation.
+
+\subsubsection{Audio Segmentation}
+Even segmenting data in sync with exact metered beat, frame start points would shift slowly over time, introducing error to further analysis steps.
+\begin{figure}[h]
+\centering
+\includegraphics[width=\textwidth]{segmentation-error}
+\caption{Unmatching segmentation of a 4-element drum loop at 120BPM}
+\end{figure}
+
 \paragraph{Breakdown}
+Following the accuracy problems at each step of the pipeline has led to discovering the issues inherent in the very step of analysis. Occurring also when specifying the tempo and measure manually, this problem suggests bugs within the code related to metered segmentation.
 \paragraph{Solution}
+Potential work-arounds which have been mostly focused on coming back to onset detection, as it has been used successfully in the past projects. One of the experiments involved \textit{librosa} to do so, while the other was an experiment in using the \textit{FluCoMa CLI} Python bindings by James Bradbury\cite{bradburyPythonflucoma2023}.  It is possible some improvements could be made by scrupulous debugging the metered implementation, though the project timeframe has also not allowed that.
 
 \subsection{Overview}
 The groundwork for this project was laid by previously designed pipelines, often sub-optimal or working only within a highly restricted set of parameters and required plenty of adaptation work. 
-Most of the bugs specific to this project and its implementation have been resolved successfully, though sometimes corners have been cut due to the limited time that was afforded to the total process. Certain issues, upon being researched, turned out to be related to general ML problems.
+Most of the bugs specific to this project and its implementation, especially when it comes to compatibility between particular parts of the workflow have been resolved successfully. Certain issues, upon being researched, turned out to be related to more general ML problems which could surely benefit from being assessed in their own respect.
+The optimistic interpretation would be that that performance of further stages of analysis could be improved by means of fixing small issues such as segmentation. This remains to be proven empirically in the future. 
 
 % \printbibliography
 \end{document}
