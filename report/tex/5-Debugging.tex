@@ -17,65 +17,62 @@
 \LetLtxMacro\oldttfamily\ttfamily
 \DeclareRobustCommand{\ttfamily}{\oldttfamily\csname ttsize\endcsname}
 \newcommand{\setttsize}[1]{\def\ttsize{#1}}%
-\setttsize{\small}%
+\setttsize{\footnotesize}%
 \begin{document}
 \section{Debugging (1000)}
-Multiple challenges have appeared during the development of this project. Git issues\cite{werkowiczIssuesWwerkkMCFP} were the chosen method of organising and keeping track of bugs and other encountered problems related to optimization or new functionalities. The groundwork for this project was laid by previously designed pipelines, often sub-optimal or working only within a highly restricted set of parameters and required plenty of adaptation work.  
+Given the large scope of this project, multiple challenges have arisen during its development. Git issues\cite{werkowiczIssuesWwerkkMCFP} were the chosen method of organising and keeping track of bugs and other encountered problems related to optimization or new functionalities. Considered below are the obstacles picked on the grounds of meaningful contribution to advancing this project and my personal expertise or pointing towards more general ML problems.
 
-\subsection{Data loading}
-\paragraph{Problem} 
+% The two below should go together.
+\subsection{Input/Output}
+\subsubsection{Analysis Pipeline Input}
+\paragraph{Description}
+Processing longer audio files would take a lot of time or result in \textit{Out Of Memory} (OOM) errors causing the kernel to crash.
+\paragraph{Breakdown}
+The audio file would be loaded into the memory all at once, using either of two functions: \textit{librosa} library \texttt{load} or \texttt{open\_audio} from \textit{audio2numpy} Python package. This heutiristically proved to be a severe performance bottleneck. After segmentation, sample values of each frame would be stored in a multi-dimensional numpy array, further increasing the computational complexity and memory usage.
+\paragraph{Solution}
+After researching the issue, it has been discovered that the preferred approach is to load the audio block by block, and that \textit{librosa} \texttt{stream} function\cite{} serves that exact purpose. It has been wrapped in a custom \texttt{Streamer} class which can be used to convniently simultaneously segment and analyse the data.
 
-\paragraph{solution}
+\subsubsection{The Inffeciency of Implenting Audio Synthesis Python}
+\paragraph{Description}
+Synthesizing audio output in Python using the overlap-add\cite{} method would often take a lot of time to compute or cause OOM errors, also being difficult to experiment with and debug. 
+\paragraph{Breakdown}
+As suggested by the previous problem: given the high sample rate used for calculating audio, \textit{numpy} is not efficient in doing so on sample-per-sample basis.
+\paragraph{Solution}
+The pipeline originally implemented in a single Jupyter notebook has been broken into three separate parts: analysis/training, label sequence generation and an accompanying audio synthesizer implemented in Max MSP. This improved the performance and modularity of the project. The training notebook itself got reduced down to picking hyperparameters and calling the training script.
 
-\subsection{Python synthesis}
-\paragraph{problem}
-\paragraph{solution}
+\subsubsection{Analysis Pipeline Output}
+\paragraph{Breakdown}
+Given the generation script and synthesizer both require access to some of the processing results, as well as the original audio file in case of the latter; it had to be considered what data needs to be passed on from the training/analysis script and how to execute such communication.
+\paragraph{Solution}
+The design choices at this stage had to be deliberate, as they were somewhat critical to reaching the accessibility goals of the project. For every configuration with a unique name, two .json files would be exported alongside the Keras model. The first would store hyperparameters such as path to the source audio file, sample rate, frame and hop size, etc.; while the second would be a dictionary of labelled frames, where the value for each key (label) would be an array of frame start/end indices. This information turned out to be sufficient to successfully execute synthesis on toy examples in a separate Python script (\texttt{offline.py}, later removed from the repo). Achieving the same result with Max was mainly constrained by problems with reading out the values from the dictionary. After searching the Cycling'74 Forum (several threads on using dict in dict) and some experiments, the problem turned out to be simple but confusing: Max \texttt{dict} object is not capable of reading 2D Python arrays, therefore the start/end indices had to be saved as an interleaved 1D array.
 
-\subsection{complexity of using a single notebook}
-\paragraph{problem}
-\paragraph{solution}
+\subsubsection{Real-time Generation and Open Sound Control}
+\paragraph{Breakdown}
+The script was a single-thread OSC server listening for a \textit{generate} containing the generation parameters. After receiving it would generate a label sequence and send it, again using OSC. When the $p$-th last label in the current sequence was triggered to play in the patch, the patch would prompt the next generation. Combinations of low sequence length and fast trigger rate would cause large amounts of messages to be sent from the synth to the script, effectively clogging the OSC queue. Running out of labels in the FIFO queue, synth would go silent.
+\paragraph{Solution}
+During consultation with Dave which followed him testing the patch, he pointed out the weak points of my buffer-ahead solution: low performance and delay in generation parameter adjustments affecting the playback output. His suggestion was to split the script into two threads: one generating ahead in an infinite loop and. At the same time, a separate thread would run the OSC server listening for any parameter changes and pass them to the generation thread. 
+Initially hesitating due to my lack of proficiency with thread management in Python, I finally decided to attempt this approach which turned out to be an interesting challenge to solve. Main obstacles were related to scope issues such as updating variable state across different threads. 
 
-\subsection{passing pre-processed data to synthesis environment}
-\paragraph{problem}
-\paragraph{solution}
+\subsection{Audio Analysis and Machine Learning}
+\subsubsection{Quality of generation}
+\paragraph{Breakdown}
+\paragraph{Solution}
 
-\subsection{passing data between script and synthesis environment}
-\paragraph{problem}
-\paragraph{solution}
+\subsubsection{Quality of classification}
+\paragraph{Breakdown}
+\paragraph{Solution}
 
-\subsection{generation loop}
-\paragraph{problem}
-suspicion
-benchmark
-\paragraph{solution}
+\subsubsection{Quality of feature extraction}
+\paragraph{Breakdown}
+\paragraph{Solution}
 
-\subsection{quality of generation}
-\paragraph{problem}
-suspicion
-benchmark
-\paragraph{solution}
-
-\subsection{quality of classification}
-\paragraph{problem}
-suspicion
-benchmark
-\paragraph{solution}
-
-\subsection{quality of feature extraction}
-\paragraph{problem}
-suspicion
-benchmark
-\paragraph{solution}
-
-\subsection{quality of segmentation}
-\paragraph{problem}
-suspicion
-benchmark
-\paragraph{solution}
+\subsubsection{Quality of segmentation}
+\paragraph{Breakdown}
+\paragraph{Solution}
 
 \subsection{Overview}
-Most of the bugs specific to this project and its implementation have been resolved successfully, though sometimes corners have been cut due to the limited time that was afforded to the total process. Certain issues, upon being researched, turned out to be related to general ML problems. While problems that can be 
-
+The groundwork for this project was laid by previously designed pipelines, often sub-optimal or working only within a highly restricted set of parameters and required plenty of adaptation work. 
+Most of the bugs specific to this project and its implementation have been resolved successfully, though sometimes corners have been cut due to the limited time that was afforded to the total process. Certain issues, upon being researched, turned out to be related to general ML problems.
 
 % \printbibliography
 \end{document}
