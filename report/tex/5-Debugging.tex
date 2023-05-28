@@ -103,11 +103,12 @@ Even segmenting data in sync with exact metered beat, frame start points would s
 \includegraphics[width=\textwidth]{segmentation-error}
 \caption{Unmatching segmentation of a 4-element drum loop at 120BPM}
 \end{figure}
+% add figure for fixed segmentation
 
 \paragraph{Breakdown}
-Following the accuracy problems at each step of the pipeline has led to discovering the issues inherent in the very step of analysis. Occurring also when specifying the tempo and measure manually, this problem suggests bugs within the code related to metered segmentation.
+Following the accuracy problems at each step of the pipeline has led to discovering the issues inherent in the very step of analysis. Occurring also when specifying the tempo and measure manually, the bug was supposed to be found within the code related to metered segmentation.
 \paragraph{Solution}
-Potential work-arounds which have been mostly focused on coming back to onset detection, as it has been used successfully in the past projects. One of the experiments involved \textit{librosa} to do so, while the other was an experiment in using the \textit{FluCoMa CLI} Python bindings by James Bradbury\cite{bradburyPythonflucoma2023}.  It is possible some improvements could be made by scrupulous debugging the metered implementation, though the project timeframe has also not allowed that.
+Potential work-arounds which have been mostly focused on coming back to onset detection, as it has been used successfully in the past projects. One of the experiments involved \textit{librosa} to do so, while the other was an experiment in using the \textit{FluCoMa CLI} Python bindings by James Bradbury\cite{bradburyPythonflucoma2023}. Neither of these has provided results solving the issue without complicating it more. The last minute effort had taken place motivated by the thinking behind this report - indeed the bug has been solved.
 
 \subsection{Overview}
 The groundwork for this project was laid by previously designed pipelines, often sub-optimal or working only within a highly restricted set of parameters and required plenty of adaptation work. 
