@@ -24,18 +24,10 @@
 
 % For projects that are experienced, discuss how they changed each iteration, and provide evidence from tests: by yourself, with others, or critiques and discussions with experts.
 % For projects that are used, discussed how your user centred design process was carried out with key stages of the process (e.g. following the Double Diamond) and evidence of user testing, logical thinking and discussions with experts.
-Developed as a result of an iterative process of expanding on already existing own works into new problems and ideations.
+During an online conversation with my friend Agata Klichowska which took place on March 26th 2021, she shared with me a remix of famous single \textit{Call on Me}, originally by Eric Prydz made by a British computer music duo The Automatics Group. As the description mentioned the original track has been \textit{"divided into quarter-beats and reordered so that each piece is followed by the piece most similar to it from those remaining"}\cite{EricPrydzCall2015}. At the time I have only briefly heard of MIR as I was attending the \textit{Sound and Signal 2} module taught by Michael Zbyszyński. I contacted another friend to gain some insights on approaches which could achieve a similar result\footnote{Jeremi Chabros, at the time a student researcher in neuroscience and therefore far more comfortable with signal analysis.} He suggested I should look into Music Information Retrieval. What started as my final project for \textit{Sound and Signal 2} implemented with still very fresh knowledge of numpy, librosa scikit-learn Python in general, has later repurposed, extended with a model built in Keras and developed into my \textit{Artifical Intelligence} final project during the first term of this current academic year.
+What came along in the meantime, was my interest in neural networks and their application to audio, inspired by the works of artists like Moisés Horta Valenzuela and the release of Real-time Audio Variational Encoder (RAVE). The latter has surprised me with its hands-on way of interfacing with the model through Max MSP, while at the same time being very far from any digital sampler I have used before.
 
 \subsection{\textit{I am convinced someone should do this.}}
-The initial inspiration was The Automatics group
-It used segmentation, MIR and sorting algorithms, which I was into at the time.
-
-SNS2 project
-Based on the above, using Python.
-
-AI project
-Based on the above, using sklearn clustering and based off the Biewald tutorial.
-
 RAVE inspiration and use
 Generation felt like it could be done with a less power cost.
 
@@ -47,14 +39,7 @@ Had to work in real-time because that's way more fun.
 Further research into sequence modelling and ML audio, not many accessible resources on the topic. Most simple examples are not relevant to the area, ones relevant to the area tend to be complex, ie. heavy academic papers. 
 
 Simpler implementations, ie. Musika, AudioStellar.
-
 Already existing but highly existing parts were the analysis classification modeling.
-
-Had to be refactored to work together with not just one set of parameters, as it initially was.
-
-Follows the catart/flucoma type of workflow with additional steps between segmentation and resynthesis and flucoma-like modularity but additionally is agnostic to whatever is at the end of the pipeline - can be any software.
-
-
 
 \paragraph{}
 Roc Jimenez - timestretching and Theo Burt
@@ -63,11 +48,13 @@ Roc Jimenez - timestretching and Theo Burt
 Jeremie Wenger - encouragement for experimentation, BPE
 
 \subsection{\textit{I can probably do this.}}
+\paragraph{}
+Had to be refactored to work together with not just one set of parameters, as it initially was.
+
+Follows the catart/flucoma type of workflow with additional steps between segmentation and resynthesis and flucoma-like modularity but additionally is agnostic to whatever is at the end of the pipeline - can be any software.
 
 \paragraph{}
 training test with Shang
-
-\paragraph{}
 
 \subsection{\textit{I can probably do this, but not sure if I can plan it in advance.}}
 \paragraph{}
@@ -136,5 +123,5 @@ Jeremi C. - data processing pipeline consultations
 RAVE discord ppl - perspective of data augmentation use case
 \subparagraph{}
 
-% \printbibliography
+\printbibliography
 \end{document}
