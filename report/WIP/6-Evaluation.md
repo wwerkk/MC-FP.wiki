@@ -10,3 +10,9 @@ You should address:
 - How could you see your project developing in the future?
 
 Evidence your commentary by making reference to your initial research, iterative stages, final outputs and final tests.
+
+
+
+
+
+On the other hand, more domain-specific papers and projects operate on a level of complexity that makes them inaccessible. From perspective, my endeavour operated at mixed and often contrasting levels of expertise, as I was simultaneously catching up with basic data science competence and building intuition with advanced and cutting-edge AI tools.What turned out to be challenging was that on one hand audio does not get much attention in materials covering AI/ML fundamentals, nor is it of much interest in the regular university teaching of Artificial Intelligence which in best case scenario takes into account some creative use of methods learned though in the visual domain. 

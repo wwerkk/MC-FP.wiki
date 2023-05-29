@@ -1,0 +1,81 @@
+\documentclass[12pt]{article}
+\usepackage[a4paper]{geometry}
+\usepackage{indentfirst}
+\usepackage{libertine}
+\usepackage{lipsum}
+\usepackage{graphicx}
+\graphicspath{ {../../diagrams/} }
+\usepackage{bbm}
+\usepackage[
+    style=numeric-comp,
+    autocite=footnote,
+    sorting=none
+    ]{biblatex} %Imports biblatex package
+\bibliography{../bib/REPORT_BIB}
+\usepackage{letltxmacro}
+% https://tex.stackexchange.com/q/88001/5764
+\LetLtxMacro\oldttfamily\ttfamily
+\DeclareRobustCommand{\ttfamily}{\oldttfamily\csname ttsize\endcsname}
+\newcommand{\setttsize}[1]{\def\ttsize{#1}}%
+\setttsize{\small}%
+\begin{document}
+\section{Background research (1500)}
+
+In the previous section, this project has been formulated as an attempt at synthesis of various ideas between granular synthesis and ML, as combining these techniques opens up exciting new possibilities for music and sound design applications.
+Now, I will examine relevant works across music and research as to provide some historical and technological context to how my project was conceptualized. While doing so, in each case most of the focus will turn onto specific features and issues which were critical in doing so.
+
+\subsection{Particle synthesis}
+\paragraph{Curtis Roads}
+A computer music pioneer recognized as the first person to implement granular synthesis on a computer, Curtis Roads' book \textit{Microsound} investigates granular synthesis, as well as other related methods generally described as \textit{particle synthesis}\cite{roadsMicrosound2004}. It still remains to be one of the most comprehensive resources on the topic and has been highly helpful in understanding thouroughly the best practices related to manipulation sound on the micro (sic!) scale \cite[ch.~5]{roadsMicrosound2004}.
+\paragraph{Barry Truax}
+Another remarkable name in context of particle synthesis is Barry Truax, authored with the first real-time implementation of granular synthesis and sample granulation. On his personal website, he puts forward the basic ideas behind the latter alongside his personal impressions:
+\begin{quote}
+    The technique I have found the most striking in the way it facilitates moving inside a sound is real-time granulation of sampled sound. Briefly, the technique divides the sound into short enveloped grains of 50 ms duration or less, and reproduces them in high densities ranging from several hundred to several thousand grains per second
+    \cite{truaxGranulationSampledSound}
+\end{quote}
+He follows with likely one of the first characterizations of timestretching:
+\begin{quote}
+    The principle of the technique is that the samples within the grain are identical in order to those found in the original (hence the absence of pitch change), but the rate at which the grains move through the original material may be arbitrarily controlled (...) [allowing] arbitrary sections of the original material to be juxtaposed and combined freely.
+    \cite{truaxGranulationSampledSound}
+\end{quote}
+What can be noticed here is the emphasis on real-time enactment of modulating parameters available, as \textit{"moving inside a sound"}. Indicentally, a very similar phrase has been often used by Tony Conrad to describe the listening-based approach to improvisation of the legendary 50s minimalist group \textit{Dream Syndicate}:
+\begin{quote}
+    Our "Dream Music" was an effort to freeze the sound in action, to listen around inside the innermost architecture of the sound itself. (...) We were announcing that the composer could sit within the sound, so to speak, and work with it as a plastic continuum extended in time along the same course, and at the same pace, as the listener.\cite{duguidInterviewTonyConrad1996}
+\end{quote}
+Being an active improviser alongside my computer music practice, it was surprising to me to discover the connection between these two lines of thought. 
+
+\paragraph{Carl Stone}
+Researching the topic of granulation, the thread of time-stretching had made another appearance in the work of Carl Stone, another vanguard musician working in the digital domain whose work I highly appreciate. In an interview published on \textit{Tone Glow}\cite{minsookimToneGlow0322020}, he speaks of his hands-on experiments with a sampler and modulating playback parameters at micro-scale which resulted in the 1986 piece \textit{Shing Kee}\cite{stoneShingKee1986}. 
+
+\paragraph{EVOL}
+In October 2022 I attended a live performance by Roc Jiménez de Cisneros\cite{ClubMutanteEvol}, and had the opportunity to talk to him about the rave acapella drone which initiated his set, as well as the project idea I had in mind.
+He provided me with some some insight into the techniques involved, also used on the tape \textit{Speed Snake}\cite{EvolSpeedSnake2021}. It utilised various implementations of timestretching algorithms, as well as hardware samplers such as the Akai S2000\cite{jimenezdecisnerosPersonalCommunication}. Hearing about my interest in ML-informed granular synthesis, he recommended me the works of Theo Burt. Soon after, I made an interesting discovery: Burt was in fact a half of The Automatics Group, whose work influenced my initial inquiry into Music Information Retrieval.
+
+
+\subsection{Diemo Schwarz}
+\paragraph{CATART}
+\paragraph{What Next?}
+\paragraph{Jim O'Rourke - OTO gig}
+
+\subsection{Michael Casey - Acoustic lexemes for organizing internet audio} 
+
+\subsection{FluCoMa}  
+
+\subsection{IRCAM}  
+\paragraph{Philippe Esling - Neural Granular Sound Synthesis}
+\paragraph{Antoine Caillon - RAVE}
+% \paragraph{Axel Chemla}
+
+\subsection{Big Tech Research}
+\paragraph{WaveNet}
+\paragraph{AI JukeBox}
+\paragraph{Jules Laplace - SampleRNN Trax}
+
+\subsection{Individual research}
+\paragraph{Marco Pasini - Musika}
+\paragraph{R Tyler McLaughlin - WAV Clustering Workflow (github)}
+
+
+
+
+\end{document}
