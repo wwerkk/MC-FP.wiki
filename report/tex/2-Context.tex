@@ -1,0 +1,27 @@
+\documentclass[12pt]{article}
+\usepackage[a4paper]{geometry}
+\usepackage{indentfirst}
+\usepackage{libertine}
+\usepackage{lipsum}
+\usepackage{graphicx}
+\graphicspath{ {../../diagrams/} }
+\usepackage{bbm}
+\usepackage[
+    style=numeric-comp,
+    autocite=footnote,
+    sorting=none
+    ]{biblatex} %Imports biblatex package
+\bibliography{../bib/MC_FINAL.bib}
+\usepackage{letltxmacro}
+% https://tex.stackexchange.com/q/88001/5764
+\LetLtxMacro\oldttfamily\ttfamily
+\DeclareRobustCommand{\ttfamily}{\oldttfamily\csname ttsize\endcsname}
+\newcommand{\setttsize}[1]{\def\ttsize{#1}}%
+\setttsize{\small}%
+
+\begin{document}
+
+\section{Context, goals (1000)}
+
+\printbibliography
+\end{document}
