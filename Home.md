@@ -9,4 +9,3 @@ If you're curious about the pipeline, look into the [[Workflow]].
 
 Demo recording is available here:
 https://youtu.be/7-2-34x-DiQ 
-[![Demo](https://img.youtube.com/vi/7-2-34x-DiQ/0.jpg)](https://www.youtube.com/watch?v=7-2-34x-DiQ"Demo...")
