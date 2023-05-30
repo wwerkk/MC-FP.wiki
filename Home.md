@@ -6,3 +6,6 @@ The goal is to create a smart, easily accessible tool which can work with audio 
 At the moment the prototyping is done in Max MSP, but its job could be easily done by something else. 
 
 If you're curious about the pipeline, look into the [[Workflow]].
+
+Demo is available here:
+https://youtu.be/7-2-34x-DiQ
