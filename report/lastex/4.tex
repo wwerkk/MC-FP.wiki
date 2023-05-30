@@ -1,0 +1,44 @@
+\section{Process}
+
+\subsection{Introduction}
+The project followed an iterative design approach, consisting of cycles of ideation, implementation, testing, and refactoring. These cycles allowed for improvements in my understanding of crucial machine learning (ML) concepts. The project was tracked using a GitHub repository, which facilitated version control, code documentation, and organization. I also used a Wiki as a personal blog to record dilemmas and insights. Meetings and discussions with colleagues and mentors provided valuable feedback and guidance, stimulating critical thinking and shaping the project's direction.
+
+\subsection{Point of Departure}
+The project began with some superficial ML intuition gained from previous courses and experience in Music Information Retrieval. Building upon my previous projects, "Sound and Signal 2" and "Artificial Intelligence," I used the latter as a starting point for my Final Project. Although aware of my limited understanding of the problems I aimed to solve, my previous use of neural networks for synthesis in Max MSP gave me hope that my intuitions would translate to the lower-level workflow of the project. Encouraged by my AI lecturer, Jérémie Wenger, I embraced the challenge and embarked on confronting my concept with reality.
+
+\subsection{Gaining Orientation}
+Early meetings related to the project highlighted the challenges of explaining the scope to others unfamiliar with my previous work. Following advice from my supervisor, Dave, I took a step back to evaluate what I already had in place. This process helped me clarify the project's direction. To create something more than simple edits, I aimed to make the project work in real-time.
+
+\subsection{Initial Refactor}
+Before considering additional features, I addressed the instability of the existing code in the segmentation/analysis/modeling/generation/synthesis pipeline. Applying data processing best practices, I balanced optimization and functionality. Optimization was prioritized enough to prevent code crashes while allowing for efficient handling of Git issues. The overall pipeline design was refined to ensure coherence and correct functioning.
+
+\subsection{Novelty Factor}
+After addressing previous mistakes, I replaced the unwieldy Python synthesis script with a quick and dirty solution in Max. This design choice necessitated the use of two separate applications due to the complexity of running a Keras model from within Max. However, this brought me closer to the goal of integrating the project to universal compatibility with various audio engines for synthesis.
+
+\subsection{First Tests}
+Despite the processing and synthesizer not being user-friendly, I conducted user testing to gauge progress. My classmate, Shang Ren, volunteered to try the prototype. During testing, we encountered challenges with setting path variables for training a new model. However, the generated audio showcased interesting collaging of sounds, and real-time attempts revealed the importance of parameter range restrictions for stability.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=\textwidth]{dupnac}
+\caption{dupnac with Michelle Olczak (left) and Lorelai b. Woch (right), 25.04.2023 at Mlodsza Siostra, Warsaw, Poland}
+\end{figure}
+\subsection{Clean-ups}
+During this phase, I focused on code and patch clean-up. I also attempted to write an alternative synthesis algorithm using the gen~ language in Max, although this proved to be counter-intuitive due to its unconventional syntax and limited documentation. Discussions with members of the RAVE Discord server provided ideas for future work, particularly in the area of artificial augmentation of datasets. Additionally, I used the patch and a trained breakbeat model during a live improvisation gig, which highlighted timing issues.
+
+\subsection{Catching Up}
+To benchmark the project's progress, I conducted thorough testing. However, even with a simple toy dataset, the generated results remained chaotic. Extensive debugging revealed that the neural net architecture had been generating random values due to errors made six months prior. This discovery led to valuable insights into the challenges of generative approaches and the need for rigorous testing and debugging\footnote{For a concise description made on the spot after fixing these issues, see blog post from 2023/05/08: \url{https://github.com/wwerkk/MC-FP/wiki/2023-05-08}}.
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=\textwidth]{gradshow.png}
+    \caption{Project presentation at Music Computing graduation show on 11.05.2023}
+    \end{figure}
+\subsection{Explaining Over Again}
+Presenting my project at the graduation show provided valuable feedback and opportunities to refine the project's narrative. Conversations with experts, such as my C++ lecturer Lance Putnam, informed my understanding of handling random distributions in a creative context and searching for the middle ground between what human perception is capable of appreciating and procedurally generated chaos. Inspired by that, I eventually ended up adding a looping functionality to my patch, to account for the high variance of generated data, but likely this was just a small manifestation of the thought process which started in my head at that point. Inspired by that is the addition of a locking receieved prompts in a repeating loop, to account for the high variance of generated data. Performing on a multi-channel sound system highlighted the engagement potential of the project, as I have heard a handful of positive impressions about the textures emerging from the synthesis process which I did not consider capable of standing for itself in the context of a solo piece.
+
+\subsection{Failing Again}
+During further benchmarking, issues with clustering accuracy emerged, revealing another bug in the system that had grown in complexity.
+
+\subsection{Final?}
+As the project reached its final stages, I had to remove several planned features to prioritize functionality. Time constraints led to the conscious decision to focus on the well-functioning aspects of the workflow, even if they were once the most problematic components.

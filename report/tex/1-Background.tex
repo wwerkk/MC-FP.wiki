@@ -37,8 +37,9 @@ Elaborating on the research background, it is worth first to explain each of the
 }
 \end{figure}
 
+
 \paragraph{Granular synthesis/Granulation}
-Granular synthesis is a technique of constructing sound objects out of microacoustic events referred to as \textit{grains}. Grains consist of a waveform, which can be synthesized, or sampled, shaped by an amplitude envelope, often called the \textit{window function}. Splitting an existing audio sample into separate grains is a process called \textit{granulation}. Doing so, allows for scanning through the temporal axis of the sound, which bears some resemblance to the often used \textit{sliding window} method used in data analysis.
+Granular synthesis is a technique of constructing sound objects out of micro-acoustic events referred to as \textit{grains}. Grains consist of a waveform, which can be synthesized, or sampled, shaped by an amplitude envelope, often called the \textit{window function}. Splitting an existing audio sample into separate grains is a process called \textit{granulation}. Doing so, allows for scanning through the temporal axis of the sound, which bears some resemblance to the often used \textit{sliding window} method used in data analysis.
 \textit{Microsound} by Curtis Roads is a staple resource on the topic of granular synthesis and other related methods generally described as \textit{particle synthesis}\cite{roadsMicrosound2004}. It remains to be one of most comprehensive resources on the topic, even contemporarily, as various new tools and approaches to composing sound on micro scale are explored. Real-time granular synthesis has been first implemented by Barry Truax.
 On his website, he puts forward the basic ideas behind the latter alongside his personal impressions:
 \begin{quote}
@@ -48,7 +49,7 @@ On his website, he puts forward the basic ideas behind the latter alongside his 
 
 \paragraph{Time stretching}
 A technique stemming from sound granulation is timestreching. The \textit{"moving inside of a sound"} mentioned by Truax
-\footnote{Here, the emphasis on real-time enactment of composition as \textit{moving inside of time} seems draw parallels to the approach of Tony Conrad:
+\footnote{Here, the emphasis on real-time enactment of composition as \textit{moving inside of sounds} seems draw parallels to the approach of Tony Conrad:
 \begin{quote}
     (...) an effort to freeze the sound in action, to listen around inside the innermost architecture of the sound itself. (...) We were announcing that the composer could sit within the sound, so to speak, and work with it as a plastic continuum extended in time(...).
     \cite{duguidInterviewTonyConrad1996}
@@ -79,6 +80,7 @@ Music Information Retrieval is a common step in organising soundbanks. Especiall
 
 \paragraph{Fluid Corpus Manipulation Toolkit}
 The FluCoMa project\cite{tremblayEnablingProgrammaticData2021} is a general-purpose toolkit for creative data mining of audio using Machine Learning. It provides a large number of refined  functionionalities for data segmentation, analysis and processing. Due to the modular design, these can be combined to suit one's particular needs in either of environments: Max MSP, Pure Data, SuperCollider or even command line. An issue with FluCoMa is that it seems to presume a certain level of expertise from its user and contains very few ready-made examples, which can prevent less experienced artists or programmers from experimentation.
+
 \paragraph{Neural Networks}
 Large developments in the field of Neural Networks and Deep Learning which took place over the past decade have also inquired into possible methods of sound synthesis. The research projects developed by big AI companies are often unflexible due to the limited curation of data the models were trained on, the latter often not being openly available\cite{dhariwalJukeboxGenerativeModel2020}.
 Most recently this has been disrupted by open-source architectures of more accessible scale. Making NNs learn to compress information is a method called \textit{auto-encoding}. The features themselves are learned by the network based on the traits inherent to the data, while allowing for later decoding of the representation back into audio, similarly, to the analysis-synthesis principle which has been recurrent through this chapter. Auto-encoding is applied across different research projects, such as neural granular synthesis\cite{bittonNeuralGranularSound2021} or the real-time audio generation\cite{caillonRAVEVariationalAutoencoder2021}. The generative architecture of \textit{Musika}, a project implemented by a single graduate student from University Linz, capable of training and running on consumer-grade hardware\cite{pasiniMusikaFastInfinite2022}. Unfortunately, modelling longer structures is only something the last out of three projects takes into account, while all three require plenty of programming expertise to engage with or experiment. An occasional exception to this might be the case of simplified, though very easy to use web-based interfaces for timbre transfer, such as the toy webpage wrapping RAVE models\cite{caillonRAVEJs} or Holly Herndon's \textit{Holly+}\cite{Holly}.
@@ -87,7 +89,8 @@ Most recently this has been disrupted by open-source architectures of more acces
 \subsection{Practices}
 
 \paragraph{Carl Stone}
-Researching the topic of granulation, the thread of time-stretching had made another appearance in the work of Carl Stone, another vanguard musician working in the digital domain whose work I highly appreciate. In an interview published on \textit{Tone Glow} \cite{minsookimToneGlow0322020}, he speaks of his hands-on experiments with a sampler and modulating playback parameters at micro-scale which resulted in the 1986 piece \textit{Shing Kee} \cite{stoneShingKee1986}. 
+While conducting research for this project, I happened to often come back to the work of Carl Stone, a pioneering computer musician whose contributions I deeply admire. In an enlightening interview featured in \textit{Tone Glow} \cite{minsookimToneGlow0322020}, Stone delves into his experiments with a sampler and the modulation of micro-scale playback parameters, ultimately resulting in the creation of his groundbreaking 1986 piece, \textit{Shing Kee} \cite{stoneShingKee1986}. Stone's innovative and hands-on approach, reminiscent of the famous Phuture 303 anecdote, aligns closely with my own artistic interests and Mark Fell-inspired Heideggerian framework, making him a significant source of inspiration for this project.
+of inspiration for this project.
 
 \paragraph{EVOL}
 In October 2022 I attended a live performance by Roc Jiménez de Cisneros\cite{ClubMutanteEvol}, and had the opportunity to talk to him about the rave acapella drone which initiated his set, as well as the project idea I had in mind.

@@ -78,17 +78,16 @@ The dataset of sub-sequences and their target labels is extracted from the origi
 
 \subsection{Model}
 \paragraph{Theory}
-GRU, is a simplified LSTM cell, commonly used for sequence modeling.
-How GRU works? Well...
-GRU diagram stolen from somewhere.
-How the softmax function works?
-How the loss function works?
+Gated Recurrent Unit (GRU), is a simplified version of the more complex Long Short-Term Memory (LSTM) cell commonly used for sequence modeling in recurrent neural networks.
+It is designed to capture and utilize long-term dependencies in sequences by selectively updating and resetting its hidden state \cite{choLearningPhraseRepresentations2014}.
+By doing so, the GRU can effectively capture relevant information from the past and combine it with new input to make predictions about the next element in the sequence. This makes it particularly suitable for tasks involving sequential data, such as generating new labels based on provided input.
+Followed by a fully connected layer with softmax activation function, which returns probabilities for each fo the classes. Categorical crossentropy loss is then used to compare the predicted distribution with the true labels, measuring the dissimilarity between them and providing a gradient signal for training the model.
 \paragraph{Implementation}
 For modeling the label sequence, a simple but efficient at this level of complexity model architecture is employed.
 Adapted from char generation tutorial by Lukas Biewald\cite{biewaldTextGeneration2019}.
 It can be described as \textit{shallow}, as it consists of three layers only:
 an input layer of shape $(N, C)$, where $N$ is the size of the previously constructed N-grams and $C$ is the number of classes; a \textit{Gated Recurrent Unit} (GRU) layer, in which the number of units is a tweakable hyperparameter; and the fully connected output layer with $C$ number of neurons with \textit{softmax} activation.
-\textit{Adam} is the optimizer of choice, while the loss function is \textit{categorical crossentropy}. The latter enables the network to predict a soft distribution of label probabilities instead of mutually exclusive categories.
+\textit{Adam} is the optimizer of choice, while the loss function is \textit{categorical crossentropy}. T
 \begin{figure}[htb]
 \centering
 \includegraphics[width=0.5\textwidth]{model_diagram}
@@ -97,12 +96,9 @@ an input layer of shape $(N, C)$, where $N$ is the size of the previously constr
 
 \subsection{Generation}
 \paragraph{Theory}
-Given a sequence of length $N$ you can generate a distrubition of probabilities for the label following them. Parametrised sampling can be applied to such a distribution, in this case, \textit{temperature sampling}, where the temperature parameter controls the diversity of the output. It is especially applicable in the generative context of this workflow.
-How temperature sampling works exactly.
-Some nice equation.
-Some example generations.
-You can add the label to the sequence after removing its first element to generate the next one.
-Doing so recursively you can keep on generating forever. 
+After fitting the model, provided with a sequence of length $N$ it is possible to generate a distribution of the next possible labels to follow. Parametrised sampling can be applied to such a distribution, in this case, \textit{temperature sampling}, where the temperature parameter controls the diversity of the output. It is especially applicable in the generative context of this workflow.
+In temperature sampling, a parameter called temperature is applied to the softmax output probabilities. A higher temperature value $T > 1$ makes the distribution more uniform, leading to increased randomness in the generated output. Conversely, a lower temperature value $T < 1$ sharpens the distribution, making the generated output more focused and deterministic.
+The sampled label can be added to the sequence used as the prompt to generate the next one, allowing the process to be repeated ad infinitum to generate a sequence of any length, even though its undestanding of it is limited to a local context of the N-gram length.
 \paragraph{Implementation}
 \begin{figure}[htb]
 \centering
@@ -117,15 +113,14 @@ A separate thread runs an OSC server which listens for messages and passes any c
 
 \subsection{Synthesis}
 \paragraph{Theory}
-Selective granulation can be done as described by uhhh Curtis Roads in \textit{Microsound} chapter 5\cite{roadsMicrosound2004}, with grain particles can be emitted synchronously or asynchronously.
-To avoid artifacts, each grain has to be windowed.
+While the more standard overlap-add method is still widely used in various software, programs such as Max MSP and SuperCollider contemporarily provide the tools to work with multiple channels. This opens up possibilities for elaborate spatialization techniques and simplifies the implementation of techniques like granular synthesis. 
+For each start/end index pair, a grain instance should be created on one of the channel and traverse through the appropriate part of the original audio file. A window function or a linear ramp should be applied at the start and end of the grain to avoid artifacts such as clicks\cite{roadsMicrosound2004}. Notably, the number of channels is flexibly chosen and can be much higher than the number of target channels to mix down to.
+The selection of grains informed by the generation script makes this synthesizer an expansion on the method of concatenative synthesis, as described in the background research section.
 \paragraph{Implementation}
-An example synthesizer has been implemented using Max MSP and its embedded gen~ DSP language.
-Label sequences received from the generation script via OSC and are pushed to the end of a FIFO queue.
-Elements are retrieved from the queue at a synchronous rate controlled by the \texttt{metro} object.
-Multiple methods to decode the label into an audio frame are provided, including fixing it to a specific index of a frame, traversing all frames of the class sequentially, brownian movement-like traversal with a parametrised probability of the frame index increasing or decreasing with each trigger and completely random.
-The granular synthesis algorithm is implemented in gen~ using its multichannel capabilities. For each start-end index pair, it creates a grain instance, and traverses through the appropriate part of the original audio file, simultaneously windowing the output.
-All grains are then mixed down into the target number of channels, by default stereo.
+An example synthesizer has been implemented using Max MSP, though this is rather straightforward to achieve in any sound programming environment which is compatible with the OSC standard and has the capability of reading dictionaries in JSON format.
+As the label sequences received from the generation script via OSC and are pushed to the end of a FIFO queue, particular elements are retrieved from the queue at a synchronous rate controlled by the \texttt{metro} object.
+To further enhance the creative control over the audio output, it is possible to lock the last generation sequence, playing it on a loop and ignoring the queue. This allows additional periodicity which is highly useful in some contexts.
+The synthesizer provides multiple methods to decode the label into an audio frame, including fixed indexing, sequential traversal, probabilistic traversal, and random selection. These methods allow for flexibility in generating different sonic outcomes.
 
 \printbibliography
 

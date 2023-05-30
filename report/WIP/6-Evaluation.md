@@ -1,18 +1,18 @@
-## Self-evaluation and conclusions (approx 1000 words)
+\section{Evaluation}
 
-You should address:
+Throughout the project, I aimed to create a real-time audio generation system using machine learning techniques. In terms of achieving this goal, I consider the project to be successful. Despite encountering challenges and setbacks, I managed to develop a functional pipeline that generates interesting and varied audio outputs.
 
-- How successful was your project according to your goals.
-- How did your goals change over the duration of the project. Was your project appropriately scoped in the first place?
-- How have you tested your project? Justify why those tests are appropriate.
-- Which aspects of your creative process worked well and which could be improved.
-- How successful was your approach to problem solving. How could it be improved?
-- How could you see your project developing in the future?
+It was challenging to narrow down my aims more and more, as I gained a deeper understanding of the project's complexity. I realized the need to focus on refining the elements of the existing pipeline rather than expanding it with additional features. In retrospect, the project scope was likely too wide and I would have had an easier time focusing my research on a single method, out of many employed in the workflow I had implemented.
 
-Evidence your commentary by making reference to your initial research, iterative stages, final outputs and final tests.
+To test the project, I conducted user testing and benchmarking. These tests were appropriate as they provided valuable insights into the state of the system, its shortcomings and potential improvements in regards to interfacing with it. Both testing and benchmarking proved to be often ambiguous in context of generative tools like this, which opens a lot of room for critical discussion.
+
+The use of a GitHub repository and a personal Wiki for documentation and organization proved effective. However, there is plenty of room for improvement in terms of my project management and programming habits.
+
+Problem-solving was an integral part of the project, and my approach was generally successful, even in cases which required deep investment and plenty of time. However, in hindsight, I could have incorporated more structured testing and debugging processes starting at an early stage and perhaps using synthesized data to throughouly test the processing at each stage.
+
+Looking to the future, the project has potential for further development. The system could benefit from being split into parts, as it is already quite modular. This would enable for a wider range of applications, such as experimental data augmentation methods, audio scraping and organization. Integration with various audio engines could also expand its capabilities.
+
+In conclusion, it was a quite a deep learning experience 
 
 
-
-
-
-On the other hand, more domain-specific papers and projects operate on a level of complexity that makes them inaccessible. From perspective, my endeavour operated at mixed and often contrasting levels of expertise, as I was simultaneously catching up with basic data science competence and building intuition with advanced and cutting-edge AI tools.What turned out to be challenging was that on one hand audio does not get much attention in materials covering AI/ML fundamentals, nor is it of much interest in the regular university teaching of Artificial Intelligence which in best case scenario takes into account some creative use of methods learned though in the visual domain. 
+On the other hand, more domain-specific papers and projects operate on a level of complexity that makes them inaccessible. From perspective, my endeavour operated at mixed and often contrasting levels of expertise, as I was simultaneously catching up with basic data science competence and building intuition with advanced and cutting-edge AI tools. What turned out to be challenging was that on one hand audio does not get much attention in materials covering AI/ML fundamentals, nor is it of much interest in the regular university teaching of Artificial Intelligence. I had a very good conversation with Iris Garrelfs who runs the Improvisation Collective at Goldsmiths which helped me take a step back and approach this project critically from a perspective that is not only technological, but also contextualized within my musical practice. Crucially, until then, I have only been judging this work on the basis of its technological accomplishment. As much as I do enjoy exploiting and breaking technology in my practice as an artist, it was nearly impossible for me  see my own engineering work, let alone appreciate it from that perspective, as I could only see it as a goal which has been failed to be achieved. I would like to look into this more as I do think there might be plenty of value to find in free exploration and exploiting especially new technologies. The notion of accomplishment or technological proficiency and the way it allows for appreciation is highly restraining. feels like a narrative that's major at the moment, especially within the discussion about AI art and its supposed lack of skill requirement. but does that really matter in musicking whether your instrument is a highly polished state of the art technological object? does it make you a better musician? are "realistic" or "believable" somethign inherently valuable we should be aiming for within contemporary digital art? these are the questions I might not be able to answer, even after becoming a deep learning expert and achieving the results

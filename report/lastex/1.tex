@@ -1,0 +1,73 @@
+\section{Background research}
+In the previous section, the project was introduced as an exploration of the intersection between granular synthesis and machine learning. In order to provide historical and technological context and enhance coherence, this section examines relevant resources that have influenced and shaped the conceptualization of the project.
+
+\subsection{Particle Synthesis}
+Elaborating on the research background, it is worth first to explain each of the digital audio techniques which will be referred to throughout this report.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=\textwidth]{synthesis-methods}
+\caption{A diagram of synthesis methods by Diemo Schwarz
+\cite{schwarzCorpusBasedConcatenativeSynthesis2007a}
+}
+\end{figure}
+
+\subsubsection{Granular Synthesis and Granulation}
+Granular synthesis is a technique of constructing sound objects out of micro-acoustic events referred to as \textit{grains}. Grains consist of a waveform, which can be synthesized, or sampled, shaped by an amplitude envelope, often called the \textit{window function}. Splitting an existing audio sample into separate grains is a process called \textit{granulation}. Doing so, allows for scanning through the temporal axis of the sound, which bears some resemblance to the often used \textit{sliding window} method used in data analysis.
+\textit{Microsound} by Curtis Roads is a staple resource on the topic of granular synthesis and other related methods generally described as \textit{particle synthesis}\cite{roadsMicrosound2004}. It remains to be one of most comprehensive resources on the topic, even contemporarily, as various new tools and approaches to composing sound on micro scale are explored. Real-time granular synthesis has been first implemented by Barry Truax.
+On his website, he puts forward the basic ideas behind the latter alongside his personal impressions:
+\begin{quote}
+    The technique I have found the most striking in the way it facilitates moving inside a sound is real-time granulation of sampled sound. Briefly, the technique divides the sound into short enveloped grains of 50 ms duration or less, and reproduces them in high densities ranging from several hundred to several thousand grains per second.
+    \cite{truaxGranulationSampledSound}
+\end{quote}
+
+
+\subsubsection{Timestretching}
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=\textwidth]{timestretching}
+    \caption{First second of Amen Break sped up by a factor of 2x using timestretching.}
+    \label{fig:plot}
+\end{figure}
+  
+A technique closely related to granular synthesis is time stretching. It can be said to build upon the concept of \textit{moving inside of a sound} mentioned by Truax\footnote{Parallels could be drawn to the approach of minimalist composer Tony Conrad:
+\begin{quote}
+    Our "Dream Music" was an effort to freeze the sound in action, to listen around inside the innermost architecture of the sound itself. (...) We were announcing that the composer could sit within the sound, so to speak, and work with it as a plastic continuum extended in time(...).
+    \cite{duguidInterviewTonyConrad1996}
+\end{quote}}.
+Time stretching allows for the flexible exploration of the temporal dimension, offering the freedom to manipulate the rate at which grains move through the original material. By keeping the samples within the grain identical to those found in the original, time stretching preserves the pitch while enabling the combination of arbitrary sections of the material\cite{truaxGranulationSampledSound}. Notably, time stretching algorithms found their way into digital audio samplers such as the Akai S2000, significantly influencing the emergent sounds of 1990s like jungle\footnote{For a great text on jungle and time stretching, see the conversation between Robin Mackay and Christopher Haworth\cite{mackayTranscendentalDeductionJungle}}.
+
+\subsubsection{Concatenative Synthesis}
+Another technique related to granular synthesis in its approach is concatenative synthesis. It works based on a similar principle of building objects out of micro-sounds. The main difference is that, in the case of concatenative synthesis, feature extraction is applied to each grain within the sound corpus. This way, a new representation of the audio is created which allows choosing grains informed by their sonic quality rather than their temporal arrangement in the source material \cite{magnussonGranularSynthesisScoring}. The specific methods of analysis and resynthesis can vary across implementations, but the general principle remains the same.
+
+Most notable ones are the Adaptive Concatenative Sound Synthesis (ACSS) \cite{sturmAdaptiveConcatenativeSound2006} and the recognized CataRT interactive system for real-time synthesis. CataRT allows users to navigate and manipulate large sound databases using an extent of Music Information Retrieval and Machine Learning techniques. One of the strengths of CataRT is its abstract representation of sound and its intuitive interface, which provides high-level control. Within the above, the temporal context is completely left to the user and their skills in exploring the representational space, though there have been inquiries into introducing more elaborate algorithms for picking the next most suitable grain to play using distance functions \cite{schwarzWhatNextContinuation2008}.
+
+\subsection{Data Science}
+\subsubsection{Acoustic lexemes} 
+Music Information Retrieval is a common step in organising soundbanks. Especially relevant to this project is the method proposed by Michael Casey\cite{caseyAcousticLexemesOrganizing2005}. To systematize a large amount of audio recordings of varied character, he would conduct segmentation and analysis, later followed by classification to identify sonic archetypes commonly occurring within the data. The causal-temporal relationships between them would be then modelled using a handful of ML algorithms such as Hidden Markov Models and the Viterbi algorithm. The capability to generate label sequences was implemented with database look-up in mind rather real-time creative use, but the workflow itself lies in close proximity to what was trying to achieve in my project.
+
+\subsubsection{Fluid Corpus Manipulation Toolkit}
+The FluCoMa project\cite{tremblayEnablingProgrammaticData2021} is a general-purpose toolkit for creative data mining of audio using Machine Learning. It provides a large number of refined  functionionalities for data segmentation, analysis and processing. Due to the modular design, these can be combined to suit one's particular needs in either of environments: Max MSP, Pure Data, SuperCollider or even command line. An issue with FluCoMa is that it seems to presume a certain level of expertise from its user and contains very few ready-made examples, which can prevent less experienced artists or programmers from experimentation.
+
+\subsubsection{Neural Networks}
+Significant developments in the field of Neural Networks and Deep Learning over the past decade have resulted in various new methods of sound synthesis. From the point of view of an individual user, research projects developed by major AI companies often have limitations due to the manner in which they curate and condition the training data, as well as design and optimize their model architectures \cite{dhariwalJukeboxGenerativeModel2020}. However, more recently, open-source architectures of a more accessible scale have emerged.
+
+Within these, a popular approach is auto-encoding, a method that involves training neural networks to learn compressed representations of audio data. In this process, the network learns to extract essential features from the data and subsequently decode the representation back into audio. This parallels the analysis-synthesis principle discussed throughout this chapter. Auto-encoding has been employed in different projects, such as neural granular synthesis \cite{bittonNeuralGranularSound2021} and currently notorious real-time audio generation \cite{caillonRAVEVariationalAutoencoder2021}, both developed at IRCAM, also responsible for aforementioned CataRT tool.
+
+One notable project is \textit{Musika}. It demonstrates a generative architecture capable of training and running on consumer-grade hardware while maintaining good audio quality\cite{pasiniMusikaFastInfinite2022}. Out of the mentioned projects, it is also the only one which considers modeling longer structures.  Notably, all three projects require a certain level of programming expertise to engage with and experiment effectively.
+
+There are also simplified, user-friendly web-based interfaces for sound synthesis based on neural networks. For example, a toy webpage that wraps RAVE models \cite{caillonRAVEJs} and Holly Herndon's \textit{Holly+} \cite{Holly} provide accessible means for timbre transfer and other sound synthesis techniques.
+
+\subsection{Influences}
+\subsubsection{Carl Stone}
+While conducting research for this project, I happened to often come back to the work of Carl Stone, a pioneering computer musician whose contributions I deeply admire. In an enlightening interview featured in \textit{Tone Glow} \cite{minsookimToneGlow0322020}, Stone delves into his experiments with a sampler and the modulation of micro-scale playback parameters, ultimately resulting in the creation of his groundbreaking 1986 piece, \textit{Shing Kee} \cite{stoneShingKee1986}. Stone's hands-on approach, reminiscent of the famous Phuture 303 anecdote\footnote{See: Mark Fell on the birth of acid house and Martin Heidegger\cite{fellCollateralDamageMark}}, aligns closely with my own artistic framework, making him a significant source of inspiration for this project.
+
+\subsubsection{EVOL}
+EVOL is a duo of Roc Jiménez de Cisneros and Stephen Sharp, who algorithmically exploit the sound palettes of rave music. 
+After the performance by Roc \cite{ClubMutanteEvol} in October 2022, I had the opportunity to engage in a conversation with him about the captivating rave acapella drone that initiated his set. Our discussion explored the techniques employed, including various implementations of timestretching algorithms and the use of hardware samplers like the Akai S2000\cite{jimenezdecisnerosPersonalCommunication}. He also recommended exploring the works of Theo Burt, which led me to an intriguing discovery: Burt is actually one half of The Automatics Group, whose contributions have significantly influenced my initial inquiries into Music Information Retrieval. A notable release by EVOL that caught my attention is \textit{Speed Snake} \cite{EvolSpeedSnake2021}, showcasing their expertise in timestretching techniques. Additionally, their \textit{Hardcore Vol. 4}\cite{EvolHardcoreVol2020} release, featuring several hours of material generated using a Recurrent Neural Network (RNN) by Jules Laplace, highlights the convergence of machine learning and experimental sound synthesis so crucial to my endeavour. The accompanying documented conversation between Laplace and Jiménez de Cisneros \cite{laplaceSampleRNNTraxConversation2020} covers a wide range of topics, including creative applications of ML and critical theory related to Artificial Intelligence, making it a highly relevant reference for this project and its direction.
+
+\subsubsection{HEXORCISMOS}
+Moisés Horta Valenzuela is a self-taught programmer and sound artist from Tijuana, México. His work encompasses various aspects of computer music, Artificial Intelligence, and the history and politics of emerging digital technologies. Among his output, two works were highly influential on my approach to creative use of new technology: generated versions of YouTube DJ podcast \textit{HOR Berlin}\cite{EPOCH000HOR} and the genial re-interpretation of Antonio Zepeda's \textit{Templo Mayor}\cite{TransfiguracionHEXORCISMOS} made using Generative Adversarial Networks (GANs).
+
+\subsection{Conclusion}
+This chapter has provided an overview of key historical and cutting-edge techniques and practices in particle synthesis, ranging from granular synthesis and time stretching to concatenative synthesis and the use of neural networks. These approaches, combined with the influence of pioneering artists and advancements in machine learning, offer exciting possibilities for the creation and manipulation of sound in the digital realm, thus informing and motivating this project.
